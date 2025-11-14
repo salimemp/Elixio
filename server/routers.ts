@@ -6,9 +6,11 @@ import { z } from "zod";
 import * as db from "./db";
 import { storagePut } from "./storage";
 import { TRPCError } from "@trpc/server";
+import { chatbotRouter } from "./routers/chatbot";
 
 export const appRouter = router({
   system: systemRouter,
+  chatbot: chatbotRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

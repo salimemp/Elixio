@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "Apprezziamo La Tua Privacy",
+    "description": "Utilizziamo i cookie per migliorare la tua esperienza di navigazione.",
+    "accept": "Accetta Tutto",
+    "decline": "Rifiuta",
+    "close": "Chiudi"
+  },
+  "chatbot": {
+    "title": "Assistente AI",
+    "subtitle": "Chiedimi qualsiasi cosa",
+    "welcome": "Ciao! Come posso aiutarti oggi?",
+    "placeholder": "Digita il tuo messaggio...",
+    "openChat": "Apri chat",
+    "closeChat": "Chiudi chat",
+    "clear": "Cancella"
+  },
+  "accessibility": {
+    "title": "Impostazioni Accessibilità",
+    "openSettings": "Apri impostazioni",
+    "close": "Chiudi",
+    "visual": "Impostazioni Visive",
+    "highContrast": "Modalità Alto Contrasto",
+    "highContrastDesc": "Aumenta il contrasto",
+    "largeText": "Testo Grande",
+    "largeTextDesc": "Aumenta dimensione testo",
+    "reduceMotion": "Riduci Movimento",
+    "reduceMotionDesc": "Minimizza animazioni",
+    "navigation": "Navigazione",
+    "keyboardNav": "Navigazione Tastiera",
+    "keyboardNavDesc": "Supporto tastiera migliorato",
+    "screenReader": "Modalità Screen Reader",
+    "screenReaderDesc": "Ottimizza per screen reader",
+    "textToSpeech": "Sintesi Vocale",
+    "enableTTS": "Abilita Lettura",
+    "enableTTSDesc": "Leggi contenuto ad alta voce",
+    "speechRate": "Velocità Voce",
+    "reset": "Ripristina"
+  },
+  "tts": {
+    "play": "Leggi pagina",
+    "pause": "Pausa",
+    "stop": "Ferma"
   }
 }

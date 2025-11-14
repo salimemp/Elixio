@@ -5,6 +5,10 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import CookieConsent from "./components/CookieConsent";
+import AIChatbot from "./components/AIChatbot";
+import AccessibilitySettings from "./components/AccessibilitySettings";
+import TextToSpeech from "./components/TextToSpeech";
 import Marketplace from "./pages/Marketplace";
 import ProductDetail from "./pages/ProductDetail";
 import CreatorDashboard from "./pages/CreatorDashboard";
@@ -27,10 +31,17 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider
+        defaultTheme="dark"
+        // switchable
+      >
         <TooltipProvider>
           <Toaster />
           <Router />
+          <CookieConsent />
+          <AIChatbot />
+          <AccessibilitySettings />
+          <TextToSpeech />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

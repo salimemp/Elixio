@@ -1,4 +1,11 @@
 {
+  "cookie": {
+    "title": "We Value Your Privacy",
+    "description": "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking 'Accept All', you consent to our use of cookies.",
+    "accept": "Accept All",
+    "decline": "Decline",
+    "close": "Close"
+  },
   "common": {
     "elixio": "Elixio",
     "marketplace": "Marketplace",
@@ -305,5 +312,41 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "chatbot": {
+    "title": "AI Assistant",
+    "subtitle": "Ask me anything",
+    "welcome": "Hello! How can I help you today?",
+    "placeholder": "Type your message...",
+    "openChat": "Open chat",
+    "closeChat": "Close chat",
+    "clear": "Clear"
+  },
+  "accessibility": {
+    "title": "Accessibility Settings",
+    "openSettings": "Open accessibility settings",
+    "close": "Close",
+    "visual": "Visual Settings",
+    "highContrast": "High Contrast Mode",
+    "highContrastDesc": "Increase contrast for better visibility",
+    "largeText": "Large Text",
+    "largeTextDesc": "Increase text size by 20%",
+    "reduceMotion": "Reduce Motion",
+    "reduceMotionDesc": "Minimize animations and transitions",
+    "navigation": "Navigation Settings",
+    "keyboardNav": "Keyboard Navigation",
+    "keyboardNavDesc": "Enhanced keyboard navigation support",
+    "screenReader": "Screen Reader Mode",
+    "screenReaderDesc": "Optimize for screen readers",
+    "textToSpeech": "Text-to-Speech",
+    "enableTTS": "Enable Read Aloud",
+    "enableTTSDesc": "Read page content aloud",
+    "speechRate": "Speech Rate",
+    "reset": "Reset to Defaults"
+  },
+  "tts": {
+    "play": "Read page aloud",
+    "pause": "Pause reading",
+    "stop": "Stop reading"
   }
 }

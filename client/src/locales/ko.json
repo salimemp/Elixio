@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "귀하의 개인정보를 소중히 여깁니다",
+    "description": "브라우징 경험을 향상시키고, 맞춤형 콘텐츠를 제공하며, 트래픽을 분석하기 위해 쿠키를 사용합니다.",
+    "accept": "모두 수락",
+    "decline": "거부",
+    "close": "닫기"
+  },
+  "chatbot": {
+    "title": "AI 어시스턴트",
+    "subtitle": "무엇이든 물어보세요",
+    "welcome": "안녕하세요! 오늘 무엇을 도와드릴까요?",
+    "placeholder": "메시지를 입력하세요...",
+    "openChat": "채팅 열기",
+    "closeChat": "채팅 닫기",
+    "clear": "지우기"
+  },
+  "accessibility": {
+    "title": "접근성 설정",
+    "openSettings": "설정 열기",
+    "close": "닫기",
+    "visual": "시각 설정",
+    "highContrast": "고대비 모드",
+    "highContrastDesc": "대비 증가",
+    "largeText": "큰 텍스트",
+    "largeTextDesc": "텍스트 크기 증가",
+    "reduceMotion": "동작 줄이기",
+    "reduceMotionDesc": "애니메이션 최소화",
+    "navigation": "탐색",
+    "keyboardNav": "키보드 탐색",
+    "keyboardNavDesc": "향상된 키보드 지원",
+    "screenReader": "스크린 리더 모드",
+    "screenReaderDesc": "스크린 리더용 최적화",
+    "textToSpeech": "텍스트 음성 변환",
+    "enableTTS": "읽어주기 활성화",
+    "enableTTSDesc": "콘텐츠 읽어주기",
+    "speechRate": "음성 속도",
+    "reset": "초기화"
+  },
+  "tts": {
+    "play": "페이지 읽기",
+    "pause": "일시정지",
+    "stop": "중지"
   }
 }

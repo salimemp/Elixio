@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "Nous Valorisons Votre Vie Privée",
+    "description": "Nous utilisons des cookies pour améliorer votre expérience de navigation, proposer du contenu personnalisé et analyser notre trafic. En cliquant sur 'Tout Accepter', vous consentez à notre utilisation des cookies.",
+    "accept": "Tout Accepter",
+    "decline": "Refuser",
+    "close": "Fermer"
+  },
+  "chatbot": {
+    "title": "Assistant IA",
+    "subtitle": "Posez-moi une question",
+    "welcome": "Bonjour! Comment puis-je vous aider aujourd'hui?",
+    "placeholder": "Tapez votre message...",
+    "openChat": "Ouvrir le chat",
+    "closeChat": "Fermer le chat",
+    "clear": "Effacer"
+  },
+  "accessibility": {
+    "title": "Paramètres d'Accessibilité",
+    "openSettings": "Ouvrir paramètres",
+    "close": "Fermer",
+    "visual": "Paramètres Visuels",
+    "highContrast": "Mode Contraste Élevé",
+    "highContrastDesc": "Augmenter le contraste",
+    "largeText": "Texte Large",
+    "largeTextDesc": "Augmenter la taille du texte",
+    "reduceMotion": "Réduire le Mouvement",
+    "reduceMotionDesc": "Minimiser les animations",
+    "navigation": "Navigation",
+    "keyboardNav": "Navigation au Clavier",
+    "keyboardNavDesc": "Support clavier amélioré",
+    "screenReader": "Mode Lecteur d'Écran",
+    "screenReaderDesc": "Optimiser pour lecteurs",
+    "textToSpeech": "Synthèse Vocale",
+    "enableTTS": "Activer la Lecture",
+    "enableTTSDesc": "Lire le contenu à voix haute",
+    "speechRate": "Vitesse de Parole",
+    "reset": "Réinitialiser"
+  },
+  "tts": {
+    "play": "Lire la page",
+    "pause": "Pause",
+    "stop": "Arrêter"
   }
 }

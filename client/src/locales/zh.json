@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "我们重视您的隐私",
+    "description": "我们使用cookie来增强您的浏览体验、提供个性化内容并分析我们的流量。",
+    "accept": "全部接受",
+    "decline": "拒绝",
+    "close": "关闭"
+  },
+  "chatbot": {
+    "title": "AI助手",
+    "subtitle": "问我任何问题",
+    "welcome": "你好！今天我能帮你什么？",
+    "placeholder": "输入您的消息...",
+    "openChat": "打开聊天",
+    "closeChat": "关闭聊天",
+    "clear": "清除"
+  },
+  "accessibility": {
+    "title": "无障碍设置",
+    "openSettings": "打开设置",
+    "close": "关闭",
+    "visual": "视觉设置",
+    "highContrast": "高对比度模式",
+    "highContrastDesc": "增加对比度",
+    "largeText": "大文本",
+    "largeTextDesc": "增大文本大小",
+    "reduceMotion": "减少动画",
+    "reduceMotionDesc": "最小化动画",
+    "navigation": "导航",
+    "keyboardNav": "键盘导航",
+    "keyboardNavDesc": "增强键盘支持",
+    "screenReader": "屏幕阅读器模式",
+    "screenReaderDesc": "为屏幕阅读器优化",
+    "textToSpeech": "文字转语音",
+    "enableTTS": "启用朗读",
+    "enableTTSDesc": "朗读页面内容",
+    "speechRate": "语速",
+    "reset": "重置"
+  },
+  "tts": {
+    "play": "朗读页面",
+    "pause": "暂停",
+    "stop": "停止"
   }
 }

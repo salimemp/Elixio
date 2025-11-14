@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "আমরা আপনার গোপনীয়তাকে মূল্য দিই",
+    "description": "আমরা আপনার ব্রাউজিং অভিজ্ঞতা উন্নত করতে কুকি ব্যবহার করি।",
+    "accept": "সব গ্রহণ করুন",
+    "decline": "প্রত্যাখ্যান করুন",
+    "close": "বন্ধ করুন"
+  },
+  "chatbot": {
+    "title": "AI সহায়ক",
+    "subtitle": "আমাকে কিছু জিজ্ঞাসা করুন",
+    "welcome": "হ্যালো! আজ আমি আপনাকে কীভাবে সাহায্য করতে পারি?",
+    "placeholder": "আপনার বার্তা টাইপ করুন...",
+    "openChat": "চ্যাট খুলুন",
+    "closeChat": "চ্যাট বন্ধ করুন",
+    "clear": "পরিষ্কার করুন"
+  },
+  "accessibility": {
+    "title": "অ্যাক্সেসিবিলিটি সেটিংস",
+    "openSettings": "সেটিংস খুলুন",
+    "close": "বন্ধ করুন",
+    "visual": "ভিজ্যুয়াল সেটিংস",
+    "highContrast": "উচ্চ কন্ট্রাস্ট মোড",
+    "highContrastDesc": "কন্ট্রাস্ট বৃদ্ধি করুন",
+    "largeText": "বড় টেক্সট",
+    "largeTextDesc": "টেক্সট আকার বৃদ্ধি করুন",
+    "reduceMotion": "গতি কমান",
+    "reduceMotionDesc": "অ্যানিমেশন কমান",
+    "navigation": "নেভিগেশন",
+    "keyboardNav": "কীবোর্ড নেভিগেশন",
+    "keyboardNavDesc": "উন্নত কীবোর্ড সমর্থন",
+    "screenReader": "স্ক্রিন রিডার মোড",
+    "screenReaderDesc": "স্ক্রিন রিডারের জন্য অপ্টিমাইজ করুন",
+    "textToSpeech": "টেক্সট টু স্পিচ",
+    "enableTTS": "পড়া সক্ষম করুন",
+    "enableTTSDesc": "বিষয়বস্তু জোরে পড়ুন",
+    "speechRate": "কথা বলার গতি",
+    "reset": "রিসেট করুন"
+  },
+  "tts": {
+    "play": "পৃষ্ঠা পড়ুন",
+    "pause": "বিরতি দিন",
+    "stop": "থামান"
   }
 }

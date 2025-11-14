@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "Wir Schätzen Ihre Privatsphäre",
+    "description": "Wir verwenden Cookies, um Ihr Surferlebnis zu verbessern, personalisierte Inhalte bereitzustellen und unseren Verkehr zu analysieren. Durch Klicken auf 'Alle Akzeptieren' stimmen Sie unserer Verwendung von Cookies zu.",
+    "accept": "Alle Akzeptieren",
+    "decline": "Ablehnen",
+    "close": "Schließen"
+  },
+  "chatbot": {
+    "title": "KI-Assistent",
+    "subtitle": "Frag mich etwas",
+    "welcome": "Hallo! Wie kann ich Ihnen heute helfen?",
+    "placeholder": "Geben Sie Ihre Nachricht ein...",
+    "openChat": "Chat öffnen",
+    "closeChat": "Chat schließen",
+    "clear": "Löschen"
+  },
+  "accessibility": {
+    "title": "Barrierefreiheit",
+    "openSettings": "Einstellungen öffnen",
+    "close": "Schließen",
+    "visual": "Visuelle Einstellungen",
+    "highContrast": "Hoher Kontrast",
+    "highContrastDesc": "Kontrast erhöhen",
+    "largeText": "Großer Text",
+    "largeTextDesc": "Textgröße erhöhen",
+    "reduceMotion": "Bewegung Reduzieren",
+    "reduceMotionDesc": "Animationen minimieren",
+    "navigation": "Navigation",
+    "keyboardNav": "Tastaturnavigation",
+    "keyboardNavDesc": "Verbesserte Tastaturunterstützung",
+    "screenReader": "Screenreader-Modus",
+    "screenReaderDesc": "Für Screenreader optimieren",
+    "textToSpeech": "Text-zu-Sprache",
+    "enableTTS": "Vorlesen Aktivieren",
+    "enableTTSDesc": "Inhalt vorlesen",
+    "speechRate": "Sprechgeschwindigkeit",
+    "reset": "Zurücksetzen"
+  },
+  "tts": {
+    "play": "Seite vorlesen",
+    "pause": "Pause",
+    "stop": "Stoppen"
   }
 }

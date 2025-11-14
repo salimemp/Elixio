@@ -79,3 +79,36 @@
 - [x] Add RTL support for Arabic and Hebrew
 - [x] Store language preference in localStorage
 - [x] Test all language translations
+
+## Cookie Consent & Privacy
+- [x] Install cookie consent library
+- [x] Create cookie consent banner component
+- [x] Add multi-language support for cookie banner
+- [x] Implement cookie preferences storage
+- [ ] Add privacy policy link
+
+## AI Chatbot
+- [x] Create chatbot component with floating button
+- [x] Integrate LLM API for chat responses
+- [x] Add multi-language support for chatbot
+- [x] Implement chat history and context
+- [x] Add typing indicators and smooth animations
+- [x] Store chat preferences in localStorage
+
+## Accessibility Features
+- [x] Add ARIA labels to all interactive elements
+- [x] Implement keyboard navigation support
+- [x] Add focus indicators and skip links
+- [x] Ensure proper heading hierarchy
+- [x] Add alt text to all images
+- [x] Implement color contrast compliance (WCAG AA)
+- [x] Add screen reader announcements
+- [x] Create accessibility settings panel
+
+## Text-to-Speech (Read Aloud)
+- [x] Implement text-to-speech functionality
+- [x] Add read aloud button to pages
+- [x] Support all 15 languages with proper voices
+- [x] Add playback controls (play, pause, stop, speed)
+- [ ] Highlight text being read
+- [x] Store TTS preferences in localStorage

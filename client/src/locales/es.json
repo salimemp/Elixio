@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "Valoramos Tu Privacidad",
+    "description": "Utilizamos cookies para mejorar tu experiencia de navegación, ofrecer contenido personalizado y analizar nuestro tráfico. Al hacer clic en 'Aceptar Todo', consientes nuestro uso de cookies.",
+    "accept": "Aceptar Todo",
+    "decline": "Rechazar",
+    "close": "Cerrar"
+  },
+  "chatbot": {
+    "title": "Asistente IA",
+    "subtitle": "Pregúntame lo que quieras",
+    "welcome": "¡Hola! ¿Cómo puedo ayudarte hoy?",
+    "placeholder": "Escribe tu mensaje...",
+    "openChat": "Abrir chat",
+    "closeChat": "Cerrar chat",
+    "clear": "Limpiar"
+  },
+  "accessibility": {
+    "title": "Configuración de Accesibilidad",
+    "openSettings": "Abrir configuración",
+    "close": "Cerrar",
+    "visual": "Configuración Visual",
+    "highContrast": "Modo Alto Contraste",
+    "highContrastDesc": "Aumentar contraste",
+    "largeText": "Texto Grande",
+    "largeTextDesc": "Aumentar tamaño del texto",
+    "reduceMotion": "Reducir Movimiento",
+    "reduceMotionDesc": "Minimizar animaciones",
+    "navigation": "Navegación",
+    "keyboardNav": "Navegación por Teclado",
+    "keyboardNavDesc": "Soporte mejorado de teclado",
+    "screenReader": "Modo Lector de Pantalla",
+    "screenReaderDesc": "Optimizar para lectores",
+    "textToSpeech": "Texto a Voz",
+    "enableTTS": "Activar Lectura",
+    "enableTTSDesc": "Leer contenido en voz alta",
+    "speechRate": "Velocidad de Voz",
+    "reset": "Restablecer"
+  },
+  "tts": {
+    "play": "Leer página",
+    "pause": "Pausar",
+    "stop": "Detener"
   }
 }

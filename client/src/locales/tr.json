@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "Gizliliğinize Değer Veriyoruz",
+    "description": "Tarama deneyiminizi geliştirmek, kişiselleştirilmiş içerik sunmak ve trafiğimizi analiz etmek için çerezler kullanıyoruz.",
+    "accept": "Tümünü Kabul Et",
+    "decline": "Reddet",
+    "close": "Kapat"
+  },
+  "chatbot": {
+    "title": "Yapay Zeka Asistanı",
+    "subtitle": "Bana bir şey sor",
+    "welcome": "Merhaba! Bugün size nasıl yardımcı olabilirim?",
+    "placeholder": "Mesajınızı yazın...",
+    "openChat": "Sohbeti aç",
+    "closeChat": "Sohbeti kapat",
+    "clear": "Temizle"
+  },
+  "accessibility": {
+    "title": "Erişilebilirlik Ayarları",
+    "openSettings": "Ayarları aç",
+    "close": "Kapat",
+    "visual": "Görsel Ayarlar",
+    "highContrast": "Yüksek Kontrast",
+    "highContrastDesc": "Kontrastı artır",
+    "largeText": "Büyük Metin",
+    "largeTextDesc": "Metin boyutunu artır",
+    "reduceMotion": "Hareketi Azalt",
+    "reduceMotionDesc": "Animasyonları azalt",
+    "navigation": "Navigasyon",
+    "keyboardNav": "Klavye Navigasyonu",
+    "keyboardNavDesc": "Gelişmiş klavye desteği",
+    "screenReader": "Ekran Okuyucu Modu",
+    "screenReaderDesc": "Ekran okuyucu için optimize et",
+    "textToSpeech": "Metinden Sese",
+    "enableTTS": "Sesli Okumayı Etkinleştir",
+    "enableTTSDesc": "İçeriği sesli oku",
+    "speechRate": "Konuşma Hızı",
+    "reset": "Sıfırla"
+  },
+  "tts": {
+    "play": "Sayfayı oku",
+    "pause": "Duraklat",
+    "stop": "Durdur"
   }
 }

@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "हम आपकी गोपनीयता को महत्व देते हैं",
+    "description": "हम आपके ब्राउज़िंग अनुभव को बेहतर बनाने के लिए कुकीज़ का उपयोग करते हैं।",
+    "accept": "सभी स्वीकार करें",
+    "decline": "अस्वीकार करें",
+    "close": "बंद करें"
+  },
+  "chatbot": {
+    "title": "AI सहायक",
+    "subtitle": "मुझसे कुछ भी पूछें",
+    "welcome": "नमस्ते! आज मैं आपकी कैसे मदद कर सकता हूं?",
+    "placeholder": "अपना संदेश टाइप करें...",
+    "openChat": "चैट खोलें",
+    "closeChat": "चैट बंद करें",
+    "clear": "साफ़ करें"
+  },
+  "accessibility": {
+    "title": "सुलभता सेटिंग्स",
+    "openSettings": "सेटिंग्स खोलें",
+    "close": "बंद करें",
+    "visual": "दृश्य सेटिंग्स",
+    "highContrast": "उच्च कंट्रास्ट मोड",
+    "highContrastDesc": "कंट्रास्ट बढ़ाएं",
+    "largeText": "बड़ा टेक्स्ट",
+    "largeTextDesc": "टेक्स्ट आकार बढ़ाएं",
+    "reduceMotion": "गति कम करें",
+    "reduceMotionDesc": "एनिमेशन कम करें",
+    "navigation": "नेविगेशन",
+    "keyboardNav": "कीबोर्ड नेविगेशन",
+    "keyboardNavDesc": "बेहतर कीबोर्ड समर्थन",
+    "screenReader": "स्क्रीन रीडर मोड",
+    "screenReaderDesc": "स्क्रीन रीडर के लिए अनुकूलित",
+    "textToSpeech": "टेक्स्ट टू स्पीच",
+    "enableTTS": "पढ़ना सक्षम करें",
+    "enableTTSDesc": "सामग्री जोर से पढ़ें",
+    "speechRate": "बोलने की गति",
+    "reset": "रीसेट करें"
+  },
+  "tts": {
+    "play": "पेज पढ़ें",
+    "pause": "रोकें",
+    "stop": "बंद करें"
   }
 }

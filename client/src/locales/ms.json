@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "Kami Menghargai Privasi Anda",
+    "description": "Kami menggunakan kuki untuk meningkatkan pengalaman pelayaran anda.",
+    "accept": "Terima Semua",
+    "decline": "Tolak",
+    "close": "Tutup"
+  },
+  "chatbot": {
+    "title": "Pembantu AI",
+    "subtitle": "Tanya saya apa sahaja",
+    "welcome": "Hello! Bagaimana saya boleh membantu anda hari ini?",
+    "placeholder": "Taip mesej anda...",
+    "openChat": "Buka sembang",
+    "closeChat": "Tutup sembang",
+    "clear": "Kosongkan"
+  },
+  "accessibility": {
+    "title": "Tetapan Kebolehcapaian",
+    "openSettings": "Buka tetapan",
+    "close": "Tutup",
+    "visual": "Tetapan Visual",
+    "highContrast": "Mod Kontras Tinggi",
+    "highContrastDesc": "Tingkatkan kontras",
+    "largeText": "Teks Besar",
+    "largeTextDesc": "Besarkan saiz teks",
+    "reduceMotion": "Kurangkan Gerakan",
+    "reduceMotionDesc": "Minimumkan animasi",
+    "navigation": "Navigasi",
+    "keyboardNav": "Navigasi Papan Kekunci",
+    "keyboardNavDesc": "Sokongan papan kekunci dipertingkat",
+    "screenReader": "Mod Pembaca Skrin",
+    "screenReaderDesc": "Optimumkan untuk pembaca skrin",
+    "textToSpeech": "Teks ke Suara",
+    "enableTTS": "Aktifkan Bacaan",
+    "enableTTSDesc": "Baca kandungan dengan kuat",
+    "speechRate": "Kadar Pertuturan",
+    "reset": "Set Semula"
+  },
+  "tts": {
+    "play": "Baca halaman",
+    "pause": "Jeda",
+    "stop": "Henti"
   }
 }

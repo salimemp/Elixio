@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "プライバシーを大切にします",
+    "description": "閲覧体験を向上させ、パーソナライズされたコンテンツを提供し、トラフィックを分析するためにクッキーを使用しています。",
+    "accept": "すべて受け入れる",
+    "decline": "拒否",
+    "close": "閉じる"
+  },
+  "chatbot": {
+    "title": "AIアシスタント",
+    "subtitle": "何でも聞いてください",
+    "welcome": "こんにちは！今日はどのようにお手伝いできますか？",
+    "placeholder": "メッセージを入力...",
+    "openChat": "チャットを開く",
+    "closeChat": "チャットを閉じる",
+    "clear": "クリア"
+  },
+  "accessibility": {
+    "title": "アクセシビリティ設定",
+    "openSettings": "設定を開く",
+    "close": "閉じる",
+    "visual": "視覚設定",
+    "highContrast": "ハイコントラストモード",
+    "highContrastDesc": "コントラストを上げる",
+    "largeText": "大きいテキスト",
+    "largeTextDesc": "テキストサイズを拡大",
+    "reduceMotion": "動きを減らす",
+    "reduceMotionDesc": "アニメーションを最小化",
+    "navigation": "ナビゲーション",
+    "keyboardNav": "キーボードナビゲーション",
+    "keyboardNavDesc": "強化されたキーボードサポート",
+    "screenReader": "スクリーンリーダーモード",
+    "screenReaderDesc": "スクリーンリーダー用に最適化",
+    "textToSpeech": "テキスト読み上げ",
+    "enableTTS": "読み上げを有効化",
+    "enableTTSDesc": "コンテンツを読み上げる",
+    "speechRate": "読み上げ速度",
+    "reset": "リセット"
+  },
+  "tts": {
+    "play": "ページを読み上げる",
+    "pause": "一時停止",
+    "stop": "停止"
   }
 }

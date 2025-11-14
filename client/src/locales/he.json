@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "אנו מעריכים את פרטיותך",
+    "description": "אנו משתמשים בעוגיות כדי לשפר את חווית הגלישה שלך.",
+    "accept": "קבל הכל",
+    "decline": "דחה",
+    "close": "סגור"
+  },
+  "chatbot": {
+    "title": "עוזר AI",
+    "subtitle": "שאל אותי כל דבר",
+    "welcome": "שלום! איך אני יכול לעזור לך היום?",
+    "placeholder": "הקלד את ההודעה שלך...",
+    "openChat": "פתח צ'אט",
+    "closeChat": "סגור צ'אט",
+    "clear": "נקה"
+  },
+  "accessibility": {
+    "title": "הגדרות נגישות",
+    "openSettings": "פתח הגדרות",
+    "close": "סגור",
+    "visual": "הגדרות חזותיות",
+    "highContrast": "מצב ניגודיות גבוהה",
+    "highContrastDesc": "הגבר ניגודיות",
+    "largeText": "טקסט גדול",
+    "largeTextDesc": "הגדל גודל טקסט",
+    "reduceMotion": "הפחת תנועה",
+    "reduceMotionDesc": "מזער אנימציות",
+    "navigation": "ניווט",
+    "keyboardNav": "ניווט מקלדת",
+    "keyboardNavDesc": "תמיכה משופרת במקלדת",
+    "screenReader": "מצב קורא מסך",
+    "screenReaderDesc": "אופטימיזציה לקורא מסך",
+    "textToSpeech": "טקסט לדיבור",
+    "enableTTS": "הפעל קריאה",
+    "enableTTSDesc": "קרא תוכן בקול",
+    "speechRate": "מהירות דיבור",
+    "reset": "אפס"
+  },
+  "tts": {
+    "play": "קרא דף",
+    "pause": "השהה",
+    "stop": "עצור"
   }
 }

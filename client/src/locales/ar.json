@@ -305,5 +305,48 @@
     "signOut": "Sign Out",
     "welcome": "Welcome back!",
     "notAuthenticated": "Not authenticated"
+  },
+  "cookie": {
+    "title": "نحن نقدر خصوصيتك",
+    "description": "نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح الخاصة بك.",
+    "accept": "قبول الكل",
+    "decline": "رفض",
+    "close": "إغلاق"
+  },
+  "chatbot": {
+    "title": "مساعد الذكاء الاصطناعي",
+    "subtitle": "اسألني أي شيء",
+    "welcome": "مرحبا! كيف يمكنني مساعدتك اليوم؟",
+    "placeholder": "اكتب رسالتك...",
+    "openChat": "فتح الدردشة",
+    "closeChat": "إغلاق الدردشة",
+    "clear": "مسح"
+  },
+  "accessibility": {
+    "title": "إعدادات إمكانية الوصول",
+    "openSettings": "فتح الإعدادات",
+    "close": "إغلاق",
+    "visual": "الإعدادات المرئية",
+    "highContrast": "وضع التباين العالي",
+    "highContrastDesc": "زيادة التباين",
+    "largeText": "نص كبير",
+    "largeTextDesc": "زيادة حجم النص",
+    "reduceMotion": "تقليل الحركة",
+    "reduceMotionDesc": "تقليل الرسوم المتحركة",
+    "navigation": "التنقل",
+    "keyboardNav": "التنقل بلوحة المفاتيح",
+    "keyboardNavDesc": "دعم محسّن للوحة المفاتيح",
+    "screenReader": "وضع قارئ الشاشة",
+    "screenReaderDesc": "تحسين لقارئ الشاشة",
+    "textToSpeech": "تحويل النص إلى كلام",
+    "enableTTS": "تمكين القراءة",
+    "enableTTSDesc": "قراءة المحتوى بصوت عالٍ",
+    "speechRate": "سرعة الكلام",
+    "reset": "إعادة تعيين"
+  },
+  "tts": {
+    "play": "قراءة الصفحة",
+    "pause": "إيقاف مؤقت",
+    "stop": "إيقاف"
   }
 }
