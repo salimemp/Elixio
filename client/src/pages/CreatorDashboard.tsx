@@ -165,16 +165,27 @@ export default function CreatorDashboard() {
             </div>
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/marketplace">
-              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
-                Marketplace
-              </Button>
-            </Link>
-            <Link href="/library">
-              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
-                My Library
-              </Button>
-            </Link>
+            <Button
+              variant="outline"
+              onClick={() => setLocation('/analytics')}
+              className="border-white/20 text-white hover:bg-white/10"
+            >
+              {t('analytics.title')}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setLocation('/marketplace')}
+              className="border-white/20 text-white hover:bg-white/10"
+            >
+              {t('marketplace.title')}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setLocation('/buyer-library')}
+              className="border-white/20 text-white hover:bg-white/10"
+            >
+              {t('library.title')}
+            </Button>
           </div>
         </div>
       </nav>

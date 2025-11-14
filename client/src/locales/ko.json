@@ -348,5 +348,24 @@
     "play": "페이지 읽기",
     "pause": "일시정지",
     "stop": "중지"
+  },
+  "analytics": {
+    "title": "분석 대시보드",
+    "subtitle": "성과 및 판매 지표 추적",
+    "last7Days": "최근 7일",
+    "last30Days": "최근 30일",
+    "thisMonth": "이번 달",
+    "totalRevenue": "총 수익",
+    "totalSales": "총 판매",
+    "avgOrderValue": "평균 주문 금액",
+    "totalProducts": "총 제품 수",
+    "allTime": "전체 기간",
+    "perTransaction": "거래당",
+    "activeProducts": "활성 제품",
+    "revenueTrend": "수익 추세",
+    "salesByCategory": "카테고리별 판매",
+    "topProducts": "인기 제품",
+    "revenue": "수익 ($)",
+    "sales": "판매"
   }
 }

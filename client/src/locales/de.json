@@ -348,5 +348,24 @@
     "play": "Seite vorlesen",
     "pause": "Pause",
     "stop": "Stoppen"
+  },
+  "analytics": {
+    "title": "Analyse-Dashboard",
+    "subtitle": "Verfolgen Sie Ihre Leistung und Verkäufe",
+    "last7Days": "Letzte 7 Tage",
+    "last30Days": "Letzte 30 Tage",
+    "thisMonth": "Dieser Monat",
+    "totalRevenue": "Gesamtumsatz",
+    "totalSales": "Gesamtverkäufe",
+    "avgOrderValue": "Durchschnittswert",
+    "totalProducts": "Gesamtprodukte",
+    "allTime": "Alle Zeit",
+    "perTransaction": "Pro Transaktion",
+    "activeProducts": "Aktive Produkte",
+    "revenueTrend": "Umsatztrend",
+    "salesByCategory": "Verkäufe nach Kategorie",
+    "topProducts": "Top-Produkte",
+    "revenue": "Umsatz ($)",
+    "sales": "Verkäufe"
   }
 }

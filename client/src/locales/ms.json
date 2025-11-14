@@ -348,5 +348,24 @@
     "play": "Baca halaman",
     "pause": "Jeda",
     "stop": "Henti"
+  },
+  "analytics": {
+    "title": "Papan Pemuka Analitik",
+    "subtitle": "Jejaki prestasi dan jualan anda",
+    "last7Days": "7 Hari Lepas",
+    "last30Days": "30 Hari Lepas",
+    "thisMonth": "Bulan Ini",
+    "totalRevenue": "Jumlah Pendapatan",
+    "totalSales": "Jumlah Jualan",
+    "avgOrderValue": "Nilai Purata",
+    "totalProducts": "Jumlah Produk",
+    "allTime": "Sepanjang masa",
+    "perTransaction": "Setiap transaksi",
+    "activeProducts": "Produk aktif",
+    "revenueTrend": "Trend Pendapatan",
+    "salesByCategory": "Jualan mengikut Kategori",
+    "topProducts": "Produk Teratas",
+    "revenue": "Pendapatan ($)",
+    "sales": "Jualan"
   }
 }

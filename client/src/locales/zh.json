@@ -348,5 +348,24 @@
     "play": "朗读页面",
     "pause": "暂停",
     "stop": "停止"
+  },
+  "analytics": {
+    "title": "分析仪表板",
+    "subtitle": "跟踪您的表现和销售指标",
+    "last7Days": "最近7天",
+    "last30Days": "最近30天",
+    "thisMonth": "本月",
+    "totalRevenue": "总收入",
+    "totalSales": "总销售额",
+    "avgOrderValue": "平均订单价值",
+    "totalProducts": "总产品数",
+    "allTime": "所有时间",
+    "perTransaction": "每笔交易",
+    "activeProducts": "活跃产品",
+    "revenueTrend": "收入趋势",
+    "salesByCategory": "按类别销售",
+    "topProducts": "热门产品",
+    "revenue": "收入 ($)",
+    "sales": "销售"
   }
 }

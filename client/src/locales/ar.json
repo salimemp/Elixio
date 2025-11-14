@@ -348,5 +348,24 @@
     "play": "قراءة الصفحة",
     "pause": "إيقاف مؤقت",
     "stop": "إيقاف"
+  },
+  "analytics": {
+    "title": "لوحة التحليلات",
+    "subtitle": "تتبع أدائك ومبيعاتك",
+    "last7Days": "آخر 7 أيام",
+    "last30Days": "آخر 30 يومًا",
+    "thisMonth": "هذا الشهر",
+    "totalRevenue": "إجمالي الإيرادات",
+    "totalSales": "إجمالي المبيعات",
+    "avgOrderValue": "متوسط القيمة",
+    "totalProducts": "إجمالي المنتجات",
+    "allTime": "كل الوقت",
+    "perTransaction": "لكل معاملة",
+    "activeProducts": "المنتجات النشطة",
+    "revenueTrend": "اتجاه الإيرادات",
+    "salesByCategory": "المبيعات حسب الفئة",
+    "topProducts": "المنتجات الأكثر مبيعًا",
+    "revenue": "الإيرادات ($)",
+    "sales": "المبيعات"
   }
 }

@@ -1,6 +1,6 @@
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, and, desc, sql, gte, lte, count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, products, categories, purchases, reviews, InsertProduct, InsertCategory, InsertPurchase, InsertReview } from "../drizzle/schema";
+import { InsertUser, users, products, categories, purchases, reviews } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -35,7 +35,7 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     const updateSet: Record<string, unknown> = {};
 
-    const textFields = ["name", "email", "loginMethod", "storeName", "storeDescription", "storeLogo"] as const;
+    const textFields = ["name", "email", "loginMethod"] as const;
     type TextField = (typeof textFields)[number];
 
     const assignNullable = (field: TextField) => {
@@ -58,10 +58,6 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     } else if (user.openId === ENV.ownerOpenId) {
       values.role = 'admin';
       updateSet.role = 'admin';
-    }
-    if (user.isCreator !== undefined) {
-      values.isCreator = user.isCreator;
-      updateSet.isCreator = user.isCreator;
     }
 
     if (!values.lastSignedIn) {
@@ -93,25 +89,33 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-export async function getUserById(id: number) {
-  const db = await getDb();
-  if (!db) return undefined;
-
-  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
-  return result.length > 0 ? result[0] : undefined;
-}
-
-export async function updateUserCreatorStatus(userId: number, isCreator: boolean, storeName?: string) {
-  const db = await getDb();
-  if (!db) return;
-
-  await db.update(users)
-    .set({ isCreator, storeName: storeName || null })
-    .where(eq(users.id, userId));
-}
-
 // Product functions
-export async function createProduct(product: InsertProduct) {
+export async function getProducts(filters?: { categoryId?: number; creatorId?: number; searchQuery?: string }) {
+  const db = await getDb();
+  if (!db) return [];
+
+  let query = db.select().from(products);
+
+  if (filters?.categoryId) {
+    query = query.where(eq(products.categoryId, filters.categoryId)) as any;
+  }
+  if (filters?.creatorId) {
+    query = query.where(eq(products.creatorId, filters.creatorId)) as any;
+  }
+
+  const results = await query;
+  return results;
+}
+
+export async function getProductById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function createProduct(product: typeof products.$inferInsert) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
@@ -119,37 +123,11 @@ export async function createProduct(product: InsertProduct) {
   return result;
 }
 
-export async function getProductById(id: number) {
-  const db = await getDb();
-  if (!db) return undefined;
-
-  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
-  return result.length > 0 ? result[0] : undefined;
-}
-
-export async function getProductsByCreator(creatorId: number) {
-  const db = await getDb();
-  if (!db) return [];
-
-  return await db.select().from(products)
-    .where(eq(products.creatorId, creatorId))
-    .orderBy(desc(products.createdAt));
-}
-
-export async function getAllPublishedProducts() {
-  const db = await getDb();
-  if (!db) return [];
-
-  return await db.select().from(products)
-    .where(eq(products.status, 'published'))
-    .orderBy(desc(products.createdAt));
-}
-
-export async function updateProduct(id: number, data: Partial<InsertProduct>) {
+export async function updateProduct(id: number, updates: Partial<typeof products.$inferInsert>) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  await db.update(products).set(data).where(eq(products.id, id));
+  await db.update(products).set(updates).where(eq(products.id, id));
 }
 
 export async function deleteProduct(id: number) {
@@ -159,41 +137,16 @@ export async function deleteProduct(id: number) {
   await db.delete(products).where(eq(products.id, id));
 }
 
-export async function incrementProductViews(id: number) {
-  const db = await getDb();
-  if (!db) return;
-
-  await db.update(products)
-    .set({ viewCount: sql`${products.viewCount} + 1` })
-    .where(eq(products.id, id));
-}
-
-export async function incrementProductPurchases(id: number) {
-  const db = await getDb();
-  if (!db) return;
-
-  await db.update(products)
-    .set({ purchaseCount: sql`${products.purchaseCount} + 1` })
-    .where(eq(products.id, id));
-}
-
 // Category functions
-export async function getAllCategories() {
+export async function getCategories() {
   const db = await getDb();
   if (!db) return [];
 
   return await db.select().from(categories);
 }
 
-export async function createCategory(category: InsertCategory) {
-  const db = await getDb();
-  if (!db) throw new Error("Database not available");
-
-  await db.insert(categories).values(category);
-}
-
 // Purchase functions
-export async function createPurchase(purchase: InsertPurchase) {
+export async function createPurchase(purchase: typeof purchases.$inferInsert) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
@@ -205,96 +158,264 @@ export async function getPurchasesByBuyer(buyerId: number) {
   const db = await getDb();
   if (!db) return [];
 
-  return await db.select().from(purchases)
-    .where(eq(purchases.buyerId, buyerId))
-    .orderBy(desc(purchases.purchasedAt));
+  return await db.select().from(purchases).where(eq(purchases.buyerId, buyerId));
 }
 
 export async function getPurchasesByCreator(creatorId: number) {
   const db = await getDb();
   if (!db) return [];
 
-  return await db.select().from(purchases)
-    .where(eq(purchases.creatorId, creatorId))
-    .orderBy(desc(purchases.purchasedAt));
-}
+  // Get all purchases for products created by this creator
+  const result = await db
+    .select({
+      purchase: purchases,
+      product: products,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
+    .where(eq(products.creatorId, creatorId));
 
-export async function checkUserPurchase(buyerId: number, productId: number) {
-  const db = await getDb();
-  if (!db) return false;
-
-  const result = await db.select().from(purchases)
-    .where(and(
-      eq(purchases.buyerId, buyerId),
-      eq(purchases.productId, productId),
-      eq(purchases.status, 'completed')
-    ))
-    .limit(1);
-
-  return result.length > 0;
-}
-
-export async function incrementDownloadCount(purchaseId: number) {
-  const db = await getDb();
-  if (!db) return;
-
-  await db.update(purchases)
-    .set({ downloadCount: sql`${purchases.downloadCount} + 1` })
-    .where(eq(purchases.id, purchaseId));
+  return result;
 }
 
 // Review functions
-export async function createReview(review: InsertReview) {
+export async function createReview(review: typeof reviews.$inferInsert) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
-  await db.insert(reviews).values(review);
+  const result = await db.insert(reviews).values(review);
+  return result;
 }
 
 export async function getReviewsByProduct(productId: number) {
   const db = await getDb();
   if (!db) return [];
 
-  return await db.select().from(reviews)
-    .where(eq(reviews.productId, productId))
-    .orderBy(desc(reviews.createdAt));
+  return await db.select().from(reviews).where(eq(reviews.productId, productId));
+}
+
+// Analytics functions
+export async function getCreatorAnalytics(creatorId: number, startDate?: Date, endDate?: Date) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Build date filter conditions
+  const dateConditions = [];
+  if (startDate) {
+    dateConditions.push(gte(purchases.purchasedAt, startDate));
+  }
+  if (endDate) {
+    dateConditions.push(lte(purchases.purchasedAt, endDate));
+  }
+
+  // Get total revenue and sales count
+  const revenueQuery = db
+    .select({
+      totalRevenue: sql<number>`COALESCE(SUM(${purchases.amount}), 0)`,
+      totalSales: sql<number>`COUNT(${purchases.id})`,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
+    .where(
+      and(
+        eq(products.creatorId, creatorId),
+        ...dateConditions
+      )
+    );
+
+  const [revenueData] = await revenueQuery;
+
+  // Get revenue by date (for trend chart)
+  const revenueByDateQuery = db
+    .select({
+      date: sql<string>`DATE(${purchases.purchasedAt})`,
+      revenue: sql<number>`SUM(${purchases.amount})`,
+      sales: sql<number>`COUNT(${purchases.id})`,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
+    .where(
+      and(
+        eq(products.creatorId, creatorId),
+        ...dateConditions
+      )
+    )
+    .groupBy(sql`DATE(${purchases.purchasedAt})`)
+    .orderBy(sql`DATE(${purchases.purchasedAt})`);
+
+  const revenueByDate = await revenueByDateQuery;
+
+  // Get top products by revenue
+  const topProductsQuery = db
+    .select({
+      productId: products.id,
+      productName: products.title,
+      productImage: products.coverImage,
+      revenue: sql<number>`SUM(${purchases.amount})`,
+      sales: sql<number>`COUNT(${purchases.id})`,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
+    .where(
+      and(
+        eq(products.creatorId, creatorId),
+        ...dateConditions
+      )
+    )
+    .groupBy(products.id, products.title, products.coverImage)
+    .orderBy(desc(sql`SUM(${purchases.amount})`))
+    .limit(10);
+
+  const topProducts = await topProductsQuery;
+
+  // Get sales by category
+  const salesByCategoryQuery = db
+    .select({
+      categoryId: categories.id,
+      categoryName: categories.name,
+      sales: sql<number>`COUNT(${purchases.id})`,
+      revenue: sql<number>`SUM(${purchases.amount})`,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .where(
+      and(
+        eq(products.creatorId, creatorId),
+        ...dateConditions
+      )
+    )
+    .groupBy(categories.id, categories.name);
+
+  const salesByCategory = await salesByCategoryQuery;
+
+  // Calculate average order value
+  const avgOrderValue = revenueData.totalSales > 0 
+    ? revenueData.totalRevenue / revenueData.totalSales 
+    : 0;
+
+  return {
+    totalRevenue: revenueData.totalRevenue,
+    totalSales: revenueData.totalSales,
+    avgOrderValue,
+    revenueByDate,
+    topProducts,
+    salesByCategory,
+  };
+}
+
+export async function getCreatorProductCount(creatorId: number) {
+  const db = await getDb();
+  if (!db) return 0;
+
+  const result = await db
+    .select({ count: sql<number>`COUNT(*)` })
+    .from(products)
+    .where(eq(products.creatorId, creatorId));
+
+  return result[0]?.count || 0;
+}
+
+// Additional helper functions
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+  return result.length > 0 ? result[0] : null;
 }
 
 export async function getAverageRating(productId: number) {
   const db = await getDb();
   if (!db) return 0;
 
-  const result = await db.select({
-    avg: sql<number>`AVG(${reviews.rating})`
-  })
-  .from(reviews)
-  .where(eq(reviews.productId, productId));
+  const result = await db
+    .select({ avg: sql<number>`AVG(${reviews.rating})` })
+    .from(reviews)
+    .where(eq(reviews.productId, productId));
 
   return result[0]?.avg || 0;
 }
 
-// Analytics functions for creators
+export async function checkUserPurchase(userId: number, productId: number) {
+  const db = await getDb();
+  if (!db) return false;
+
+  const result = await db
+    .select()
+    .from(purchases)
+    .where(and(eq(purchases.buyerId, userId), eq(purchases.productId, productId)))
+    .limit(1);
+
+  return result.length > 0;
+}
+
 export async function getCreatorStats(creatorId: number) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) return { totalProducts: 0, totalSales: 0, totalRevenue: 0 };
 
-  const totalProducts = await db.select({ count: sql<number>`COUNT(*)` })
-    .from(products)
+  const productCount = await getCreatorProductCount(creatorId);
+
+  const salesData = await db
+    .select({
+      totalSales: sql<number>`COUNT(${purchases.id})`,
+      totalRevenue: sql<number>`COALESCE(SUM(${purchases.amount}), 0)`,
+    })
+    .from(purchases)
+    .innerJoin(products, eq(purchases.productId, products.id))
     .where(eq(products.creatorId, creatorId));
 
-  const totalSales = await db.select({ 
-    count: sql<number>`COUNT(*)`,
-    revenue: sql<number>`SUM(${purchases.amount})`
-  })
-    .from(purchases)
-    .where(and(
-      eq(purchases.creatorId, creatorId),
-      eq(purchases.status, 'completed')
-    ));
-
   return {
-    totalProducts: totalProducts[0]?.count || 0,
-    totalSales: totalSales[0]?.count || 0,
-    totalRevenue: totalSales[0]?.revenue || 0
+    totalProducts: productCount,
+    totalSales: salesData[0]?.totalSales || 0,
+    totalRevenue: salesData[0]?.totalRevenue || 0,
   };
+}
+
+export async function getAllPublishedProducts() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(products).where(eq(products.status, 'published'));
+}
+
+export async function getProductsByCreator(creatorId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(products).where(eq(products.creatorId, creatorId));
+}
+
+export async function incrementProductViews(productId: number) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db
+    .update(products)
+    .set({ viewCount: sql`${products.viewCount} + 1` })
+    .where(eq(products.id, productId));
+}
+
+export async function incrementProductPurchases(productId: number) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db
+    .update(products)
+    .set({ purchaseCount: sql`${products.purchaseCount} + 1` })
+    .where(eq(products.id, productId));
+}
+
+export async function updateUserCreatorStatus(userId: number, isCreator: boolean, storeName?: string, storeDescription?: string) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db
+    .update(users)
+    .set({ isCreator, storeName, storeDescription })
+    .where(eq(users.id, userId));
+}
+
+export async function getAllCategories() {
+  return getCategories();
 }

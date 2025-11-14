@@ -348,5 +348,24 @@
     "play": "Leggi pagina",
     "pause": "Pausa",
     "stop": "Ferma"
+  },
+  "analytics": {
+    "title": "Dashboard Analitica",
+    "subtitle": "Monitora le tue prestazioni e vendite",
+    "last7Days": "Ultimi 7 Giorni",
+    "last30Days": "Ultimi 30 Giorni",
+    "thisMonth": "Questo Mese",
+    "totalRevenue": "Ricavi Totali",
+    "totalSales": "Vendite Totali",
+    "avgOrderValue": "Valore Medio",
+    "totalProducts": "Prodotti Totali",
+    "allTime": "Tutto il tempo",
+    "perTransaction": "Per transazione",
+    "activeProducts": "Prodotti attivi",
+    "revenueTrend": "Tendenza Ricavi",
+    "salesByCategory": "Vendite per Categoria",
+    "topProducts": "Prodotti Più Venduti",
+    "revenue": "Ricavi ($)",
+    "sales": "Vendite"
   }
 }

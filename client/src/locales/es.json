@@ -348,5 +348,24 @@
     "play": "Leer página",
     "pause": "Pausar",
     "stop": "Detener"
+  },
+  "analytics": {
+    "title": "Panel de Análisis",
+    "subtitle": "Seguimiento de rendimiento y ventas",
+    "last7Days": "Últimos 7 Días",
+    "last30Days": "Últimos 30 Días",
+    "thisMonth": "Este Mes",
+    "totalRevenue": "Ingresos Totales",
+    "totalSales": "Ventas Totales",
+    "avgOrderValue": "Valor Promedio",
+    "totalProducts": "Productos Totales",
+    "allTime": "Todo el tiempo",
+    "perTransaction": "Por transacción",
+    "activeProducts": "Productos activos",
+    "revenueTrend": "Tendencia de Ingresos",
+    "salesByCategory": "Ventas por Categoría",
+    "topProducts": "Productos Más Vendidos",
+    "revenue": "Ingresos ($)",
+    "sales": "Ventas"
   }
 }

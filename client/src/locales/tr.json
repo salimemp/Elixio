@@ -348,5 +348,24 @@
     "play": "Sayfayı oku",
     "pause": "Duraklat",
     "stop": "Durdur"
+  },
+  "analytics": {
+    "title": "Analiz Paneli",
+    "subtitle": "Performans ve satışlarınızı takip edin",
+    "last7Days": "Son 7 Gün",
+    "last30Days": "Son 30 Gün",
+    "thisMonth": "Bu Ay",
+    "totalRevenue": "Toplam Gelir",
+    "totalSales": "Toplam Satış",
+    "avgOrderValue": "Ortalama Değer",
+    "totalProducts": "Toplam Ürün",
+    "allTime": "Tüm zamanlar",
+    "perTransaction": "İşlem başına",
+    "activeProducts": "Aktif ürünler",
+    "revenueTrend": "Gelir Trendi",
+    "salesByCategory": "Kategoriye Göre Satışlar",
+    "topProducts": "En İyi Ürünler",
+    "revenue": "Gelir ($)",
+    "sales": "Satışlar"
   }
 }

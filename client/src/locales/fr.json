@@ -348,5 +348,24 @@
     "play": "Lire la page",
     "pause": "Pause",
     "stop": "Arrêter"
+  },
+  "analytics": {
+    "title": "Tableau de Bord Analytique",
+    "subtitle": "Suivez vos performances et ventes",
+    "last7Days": "7 Derniers Jours",
+    "last30Days": "30 Derniers Jours",
+    "thisMonth": "Ce Mois",
+    "totalRevenue": "Revenu Total",
+    "totalSales": "Ventes Totales",
+    "avgOrderValue": "Valeur Moyenne",
+    "totalProducts": "Produits Totaux",
+    "allTime": "Tout le temps",
+    "perTransaction": "Par transaction",
+    "activeProducts": "Produits actifs",
+    "revenueTrend": "Tendance des Revenus",
+    "salesByCategory": "Ventes par Catégorie",
+    "topProducts": "Produits les Plus Vendus",
+    "revenue": "Revenu ($)",
+    "sales": "Ventes"
   }
 }

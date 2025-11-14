@@ -348,5 +348,24 @@
     "play": "Read page aloud",
     "pause": "Pause reading",
     "stop": "Stop reading"
+  },
+  "analytics": {
+    "title": "Analytics Dashboard",
+    "subtitle": "Track your performance and sales metrics",
+    "last7Days": "Last 7 Days",
+    "last30Days": "Last 30 Days",
+    "thisMonth": "This Month",
+    "totalRevenue": "Total Revenue",
+    "totalSales": "Total Sales",
+    "avgOrderValue": "Avg Order Value",
+    "totalProducts": "Total Products",
+    "allTime": "All time",
+    "perTransaction": "Per transaction",
+    "activeProducts": "Active products",
+    "revenueTrend": "Revenue Trend",
+    "salesByCategory": "Sales by Category",
+    "topProducts": "Top Performing Products",
+    "revenue": "Revenue ($)",
+    "sales": "Sales"
   }
 }

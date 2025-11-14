@@ -13,15 +13,17 @@ import Marketplace from "./pages/Marketplace";
 import ProductDetail from "./pages/ProductDetail";
 import CreatorDashboard from "./pages/CreatorDashboard";
 import BuyerLibrary from "./pages/BuyerLibrary";
+import Analytics from "./pages/Analytics";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"/marketplace"} component={Marketplace} />
+      <Route path="/marketplace" component={Marketplace} />
       <Route path="/product/:id" component={ProductDetail} />
-      <Route path={"/creator/dashboard"} component={CreatorDashboard} />
-      <Route path={"/library"} component={BuyerLibrary} />
+      <Route path="/creator-dashboard" component={CreatorDashboard} />
+      <Route path="/analytics" component={Analytics} />
+      <Route path="/buyer-library" component={BuyerLibrary} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

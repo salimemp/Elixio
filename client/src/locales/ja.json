@@ -348,5 +348,24 @@
     "play": "ページを読み上げる",
     "pause": "一時停止",
     "stop": "停止"
+  },
+  "analytics": {
+    "title": "分析ダッシュボード",
+    "subtitle": "パフォーマンスと売上を追跡",
+    "last7Days": "過去7日間",
+    "last30Days": "過去30日間",
+    "thisMonth": "今月",
+    "totalRevenue": "総収益",
+    "totalSales": "総売上",
+    "avgOrderValue": "平均注文額",
+    "totalProducts": "総製品数",
+    "allTime": "全期間",
+    "perTransaction": "取引あたり",
+    "activeProducts": "アクティブ製品",
+    "revenueTrend": "収益トレンド",
+    "salesByCategory": "カテゴリ別売上",
+    "topProducts": "トップ製品",
+    "revenue": "収益 ($)",
+    "sales": "売上"
   }
 }

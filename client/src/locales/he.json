@@ -348,5 +348,24 @@
     "play": "קרא דף",
     "pause": "השהה",
     "stop": "עצור"
+  },
+  "analytics": {
+    "title": "לוח בקרה אנליטי",
+    "subtitle": "עקוב אחר הביצועים והמכירות שלך",
+    "last7Days": "7 ימים אחרונים",
+    "last30Days": "30 ימים אחרונים",
+    "thisMonth": "החודש",
+    "totalRevenue": "סך ההכנסות",
+    "totalSales": "סך המכירות",
+    "avgOrderValue": "ערך ממוצע",
+    "totalProducts": "סך המוצרים",
+    "allTime": "כל הזמנים",
+    "perTransaction": "לעסקה",
+    "activeProducts": "מוצרים פעילים",
+    "revenueTrend": "מגמת הכנסות",
+    "salesByCategory": "מכירות לפי קטגוריה",
+    "topProducts": "מוצרים מובילים",
+    "revenue": "הכנסות ($)",
+    "sales": "מכירות"
   }
 }

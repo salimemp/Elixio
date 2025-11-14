@@ -348,5 +348,24 @@
     "play": "पेज पढ़ें",
     "pause": "रोकें",
     "stop": "बंद करें"
+  },
+  "analytics": {
+    "title": "विश्लेषण डैशबोर्ड",
+    "subtitle": "अपने प्रदर्शन और बिक्री को ट्रैक करें",
+    "last7Days": "पिछले 7 दिन",
+    "last30Days": "पिछले 30 दिन",
+    "thisMonth": "इस महीने",
+    "totalRevenue": "कुल राजस्व",
+    "totalSales": "कुल बिक्री",
+    "avgOrderValue": "औसत मूल्य",
+    "totalProducts": "कुल उत्पाद",
+    "allTime": "सभी समय",
+    "perTransaction": "प्रति लेनदेन",
+    "activeProducts": "सक्रिय उत्पाद",
+    "revenueTrend": "राजस्व रुझान",
+    "salesByCategory": "श्रेणी के अनुसार बिक्री",
+    "topProducts": "शीर्ष उत्पाद",
+    "revenue": "राजस्व ($)",
+    "sales": "बिक्री"
   }
 }

@@ -348,5 +348,24 @@
     "play": "পৃষ্ঠা পড়ুন",
     "pause": "বিরতি দিন",
     "stop": "থামান"
+  },
+  "analytics": {
+    "title": "বিশ্লেষণ ড্যাশবোর্ড",
+    "subtitle": "আপনার কর্মক্ষমতা এবং বিক্রয় ট্র্যাক করুন",
+    "last7Days": "গত 7 দিন",
+    "last30Days": "গত 30 দিন",
+    "thisMonth": "এই মাস",
+    "totalRevenue": "মোট রাজস্ব",
+    "totalSales": "মোট বিক্রয়",
+    "avgOrderValue": "গড় মূল্য",
+    "totalProducts": "মোট পণ্য",
+    "allTime": "সব সময়",
+    "perTransaction": "লেনদেন প্রতি",
+    "activeProducts": "সক্রিয় পণ্য",
+    "revenueTrend": "রাজস্ব প্রবণতা",
+    "salesByCategory": "বিভাগ অনুযায়ী বিক্রয়",
+    "topProducts": "শীর্ষ পণ্য",
+    "revenue": "রাজস্ব ($)",
+    "sales": "বিক্রয়"
   }
 }
