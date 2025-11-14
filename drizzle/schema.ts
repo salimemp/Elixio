@@ -1,22 +1,24 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean, decimal } from "drizzle-orm/mysql-core";
+import { relations } from "drizzle-orm";
 
 /**
  * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
+ * Extended with role field for creator/buyer distinction.
  */
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  
+  // Creator-specific fields
+  isCreator: boolean("isCreator").default(false).notNull(),
+  storeName: varchar("storeName", { length: 255 }),
+  storeDescription: text("storeDescription"),
+  storeLogo: varchar("storeLogo", { length: 500 }),
+  
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -25,4 +27,142 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Product categories for organization and filtering
+ */
+export const categories = mysqlTable("categories", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  slug: varchar("slug", { length: 100 }).notNull().unique(),
+  description: text("description"),
+  icon: varchar("icon", { length: 100 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Category = typeof categories.$inferSelect;
+export type InsertCategory = typeof categories.$inferInsert;
+
+/**
+ * Digital products listed by creators
+ */
+export const products = mysqlTable("products", {
+  id: int("id").autoincrement().primaryKey(),
+  creatorId: int("creatorId").notNull(),
+  categoryId: int("categoryId"),
+  
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description").notNull(),
+  coverImage: varchar("coverImage", { length: 500 }),
+  
+  // Pricing
+  price: int("price").notNull(), // Store in cents to avoid decimal issues
+  currency: varchar("currency", { length: 3 }).default("USD").notNull(),
+  pricingType: mysqlEnum("pricingType", ["one-time", "subscription", "pay-what-you-want"]).default("one-time").notNull(),
+  
+  // File storage
+  fileKey: varchar("fileKey", { length: 500 }), // S3 key for the digital product
+  fileUrl: varchar("fileUrl", { length: 500 }), // S3 URL for download
+  fileSize: int("fileSize"), // in bytes
+  
+  // Metadata
+  tags: text("tags"), // JSON array of tags
+  status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  
+  // Stats
+  viewCount: int("viewCount").default(0).notNull(),
+  purchaseCount: int("purchaseCount").default(0).notNull(),
+  
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Product = typeof products.$inferSelect;
+export type InsertProduct = typeof products.$inferInsert;
+
+/**
+ * Purchase transactions
+ */
+export const purchases = mysqlTable("purchases", {
+  id: int("id").autoincrement().primaryKey(),
+  buyerId: int("buyerId").notNull(),
+  productId: int("productId").notNull(),
+  creatorId: int("creatorId").notNull(),
+  
+  amount: int("amount").notNull(), // Price paid in cents
+  currency: varchar("currency", { length: 3 }).default("USD").notNull(),
+  
+  status: mysqlEnum("status", ["pending", "completed", "refunded"]).default("completed").notNull(),
+  
+  // Access control
+  downloadCount: int("downloadCount").default(0).notNull(),
+  maxDownloads: int("maxDownloads").default(10).notNull(),
+  
+  purchasedAt: timestamp("purchasedAt").defaultNow().notNull(),
+});
+
+export type Purchase = typeof purchases.$inferSelect;
+export type InsertPurchase = typeof purchases.$inferInsert;
+
+/**
+ * Product reviews and ratings
+ */
+export const reviews = mysqlTable("reviews", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  userId: int("userId").notNull(),
+  
+  rating: int("rating").notNull(), // 1-5 stars
+  comment: text("comment"),
+  
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Review = typeof reviews.$inferSelect;
+export type InsertReview = typeof reviews.$inferInsert;
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  products: many(products),
+  purchases: many(purchases),
+  reviews: many(reviews),
+}));
+
+export const productsRelations = relations(products, ({ one, many }) => ({
+  creator: one(users, {
+    fields: [products.creatorId],
+    references: [users.id],
+  }),
+  category: one(categories, {
+    fields: [products.categoryId],
+    references: [categories.id],
+  }),
+  purchases: many(purchases),
+  reviews: many(reviews),
+}));
+
+export const purchasesRelations = relations(purchases, ({ one }) => ({
+  buyer: one(users, {
+    fields: [purchases.buyerId],
+    references: [users.id],
+  }),
+  product: one(products, {
+    fields: [purchases.productId],
+    references: [products.id],
+  }),
+}));
+
+export const reviewsRelations = relations(reviews, ({ one }) => ({
+  product: one(products, {
+    fields: [reviews.productId],
+    references: [products.id],
+  }),
+  user: one(users, {
+    fields: [reviews.userId],
+    references: [users.id],
+  }),
+}));
+
+export const categoriesRelations = relations(categories, ({ many }) => ({
+  products: many(products),
+}));

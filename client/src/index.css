@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -43,10 +45,16 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
+  /* Purple gradient theme colors */
+  --purple-light: oklch(0.75 0.15 290);
+  --purple-medium: oklch(0.65 0.22 285);
+  --purple-dark: oklch(0.55 0.25 280);
+  --purple-darkest: oklch(0.45 0.25 275);
+  
+  --primary: var(--color-purple-600);
+  --primary-foreground: oklch(0.98 0.01 290);
+  --sidebar-primary: var(--color-purple-600);
+  --sidebar-primary-foreground: oklch(0.98 0.01 290);
   --chart-1: var(--color-blue-300);
   --chart-2: var(--color-blue-500);
   --chart-3: var(--color-blue-600);
@@ -79,10 +87,10 @@
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
+  --primary: var(--color-purple-500);
+  --primary-foreground: oklch(0.98 0.01 290);
+  --sidebar-primary: var(--color-purple-500);
+  --sidebar-primary-foreground: oklch(0.98 0.01 290);
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.85 0.005 65);
   --card: oklch(0.21 0.006 285.885);
@@ -119,6 +127,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -173,5 +183,79 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism effects */
+  .glassmorphism {
+    background: rgba(111, 66, 193, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .glass-card {
+    background: rgba(111, 66, 193, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    background: rgba(111, 66, 193, 0.15);
+  }
+  
+  /* Gradient backgrounds */
+  .hero-gradient {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.4) 0%, rgba(80, 70, 230, 0.4) 100%);
+  }
+  
+  .bg-gradient-purple {
+    background: linear-gradient(135deg, oklch(0.2 0.05 280) 0%, oklch(0.3 0.1 275) 100%);
+  }
+  
+  .bg-gradient-purple-indigo {
+    background: linear-gradient(135deg, oklch(0.35 0.15 280) 0%, oklch(0.35 0.15 265) 100%);
+  }
+  
+  /* Text effects */
+  .subtle-glow {
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+  }
+  
+  /* Animations */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+  
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(111, 66, 193, 0.1);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(111, 66, 193, 0.5);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(111, 66, 193, 0.8);
   }
 }
