@@ -7,9 +7,12 @@ import { Search, ShoppingCart, Star, Eye } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { APP_TITLE, getLoginUrl } from "@/const";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function Marketplace() {
   const { isAuthenticated } = useAuth();
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
   
@@ -33,16 +36,17 @@ export default function Marketplace() {
             </div>
           </Link>
           <div className="hidden md:flex space-x-6 items-center">
+            <LanguageSwitcher />
             <Link href="/marketplace">
               <a className="text-white hover:text-purple-300 transition-colors">Marketplace</a>
             </Link>
             {isAuthenticated && (
               <>
                 <Link href="/library">
-                  <a className="text-white hover:text-purple-300 transition-colors">My Library</a>
+                  <a className="text-white hover:text-purple-300 transition-colors">{t('marketplace.myLibrary')}</a>
                 </Link>
                 <Link href="/creator/dashboard">
-                  <a className="text-white hover:text-purple-300 transition-colors">Creator Dashboard</a>
+                  <a className="text-white hover:text-purple-300 transition-colors">{t('marketplace.creatorDashboard')}</a>
                 </Link>
               </>
             )}
@@ -51,7 +55,7 @@ export default function Marketplace() {
             {isAuthenticated ? (
               <Link href="/library">
                 <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800">
-                  My Library
+                  {t('marketplace.myLibrary')}
                 </Button>
               </Link>
             ) : (
@@ -59,7 +63,7 @@ export default function Marketplace() {
                 onClick={() => window.location.href = getLoginUrl()}
                 className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
               >
-                Sign In
+                {t('common.signIn')}
               </Button>
             )}
           </div>
@@ -70,10 +74,10 @@ export default function Marketplace() {
       <section className="pt-32 pb-12">
         <div className="container">
           <h1 className="text-5xl font-bold mb-6 text-center subtle-glow">
-            Discover Digital Products
+            {t('marketplace.title')}
           </h1>
           <p className="text-xl text-purple-100 text-center mb-8 max-w-2xl mx-auto">
-            Explore thousands of high-quality digital assets from talented creators worldwide
+            {t('marketplace.subtitle')}
           </p>
           
           {/* Search Bar */}

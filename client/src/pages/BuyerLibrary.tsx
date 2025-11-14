@@ -5,9 +5,11 @@ import { trpc } from "@/lib/trpc";
 import { Download, ShoppingBag, ArrowLeft } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
+import { useTranslation } from "react-i18next";
 
 export default function BuyerLibrary() {
   const { isAuthenticated, loading } = useAuth();
+  const { t } = useTranslation();
   const [, setLocation] = useLocation();
   
   const { data: purchases, isLoading } = trpc.purchases.myPurchases.useQuery(

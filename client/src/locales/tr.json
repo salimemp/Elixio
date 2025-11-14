@@ -1,0 +1,309 @@
+{
+  "common": {
+    "elixio": "Elixio",
+    "marketplace": "Pazar Yeri",
+    "signIn": "Giriş Yap",
+    "signOut": "Çıkış Yap",
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "success": "Başarılı",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "view": "Görüntüle",
+    "create": "Oluştur",
+    "search": "Ara",
+    "filter": "Filtrele",
+    "sort": "Sırala",
+    "back": "Geri",
+    "next": "İleri",
+    "previous": "Önceki",
+    "close": "Kapat",
+    "confirm": "Onayla",
+    "language": "Dil"
+  },
+  "home": {
+    "hero": {
+      "title": "The Future of Creator Commerce",
+      "subtitle": "Elixio is a sophisticated marketplace where creators monetize and digital assets with powerful analytics, AI-powered fraud detection, and smart insights to maximize revenue.",
+      "getStarted": "Get Started",
+      "exploreProducts": "Explore Products"
+    },
+    "features": {
+      "title": "Key Features",
+      "advancedSecurity": {
+        "title": "Advanced Security",
+        "description": "Enterprise-grade encryption and multi-factor authentication to protect your digital assets."
+      },
+      "powerfulAnalytics": {
+        "title": "Powerful Analytics",
+        "description": "Real-time insights and comprehensive reports to track your sales performance."
+      },
+      "aiMarketing": {
+        "title": "AI-Powered Marketing",
+        "description": "Intelligent marketing automation to reach the right audience at the right time."
+      },
+      "crossPlatform": {
+        "title": "Cross-Platform Access",
+        "description": "Seamless experience across web, mobile, and desktop applications."
+      }
+    },
+    "forCreators": {
+      "title": "For Creators",
+      "subtitle": "Empower Your Creative Business",
+      "description": "Elixio provides creators with a sophisticated platform to monetize digital products with advanced analytics, secure payment processing, and powerful marketing tools to maximize revenue and reach.",
+      "cta": "Creator Dashboard Preview",
+      "features": {
+        "analytics": {
+          "title": "Advanced Analytics",
+          "description": "Track sales, revenue, and customer behavior with real-time dashboards and detailed reports."
+        },
+        "automation": {
+          "title": "Marketing Automation",
+          "description": "AI-powered email campaigns, promotions, and customer engagement tools."
+        },
+        "distribution": {
+          "title": "Global Distribution",
+          "description": "Reach customers worldwide with multi-currency support and localized storefronts."
+        },
+        "community": {
+          "title": "Community Building",
+          "description": "Engage with your audience through forums, live streams, and exclusive content."
+        },
+        "storefront": {
+          "title": "Customizable Storefronts",
+          "description": "Design your brand identity with fully customizable themes and layouts."
+        },
+        "api": {
+          "title": "API Integration",
+          "description": "Connect with external tools and services through our comprehensive API."
+        }
+      }
+    },
+    "forBuyers": {
+      "title": "For Buyers",
+      "subtitle": "Discover Exceptional Digital Products",
+      "description": "Explore a curated marketplace of high-quality digital products from talented creators worldwide.",
+      "features": {
+        "discovery": {
+          "title": "Smart Discovery",
+          "description": "Personalized recommendations based on your interests and purchase history."
+        },
+        "payments": {
+          "title": "Flexible Payments",
+          "description": "Secure payment options including credit cards, PayPal, and cryptocurrency."
+        },
+        "access": {
+          "title": "Instant Access",
+          "description": "Download your purchases immediately with unlimited cloud storage."
+        },
+        "reviews": {
+          "title": "Verified Reviews",
+          "description": "Read authentic reviews from verified purchasers to make informed decisions."
+        }
+      }
+    },
+    "security": {
+      "title": "Advanced Security",
+      "subtitle": "Your Trust is Our Priority",
+      "description": "Elixio implements enterprise-grade security measures to protect creators and buyers.",
+      "features": {
+        "mfa": {
+          "title": "Multi-Factor Authentication",
+          "description": "Additional security layer requiring multiple verification methods for account access."
+        },
+        "encryption": {
+          "title": "End-to-End Encryption",
+          "description": "All data transmissions are encrypted using industry-standard protocols."
+        },
+        "fraud": {
+          "title": "Fraud Detection",
+          "description": "AI-powered fraud detection systems that identify and block suspicious activities."
+        },
+        "privacy": {
+          "title": "Privacy Protection",
+          "description": "Granular privacy controls and GDPR compliance to protect personal information."
+        }
+      },
+      "certifications": {
+        "title": "Security Certifications",
+        "pci": "PCI DSS",
+        "soc2": "SOC 2",
+        "gdpr": "GDPR",
+        "iso": "ISO 27001"
+      },
+      "architecture": {
+        "title": "Security Architecture",
+        "zeroKnowledge": {
+          "title": "Zero-Knowledge Infrastructure",
+          "description": "Your data is encrypted before it reaches our servers, ensuring only you can access it."
+        },
+        "smartContract": {
+          "title": "Smart Contract Powered",
+          "description": "Optional blockchain-based smart contracts ensure transparent, tamper-proof transactions."
+        },
+        "testing": {
+          "title": "Continuous Security Testing",
+          "description": "Regular penetration testing and security audits by independent third parties."
+        }
+      }
+    },
+    "technology": {
+      "title": "Cutting-Edge Technology",
+      "subtitle": "Built for the Future",
+      "description": "Elixio leverages the latest technologies to create a seamless, secure, and intelligent marketplace experience.",
+      "features": {
+        "ml": {
+          "title": "Machine Learning",
+          "description": "Intelligent recommendation engine and fraud detection powered by advanced ML algorithms."
+        },
+        "blockchain": {
+          "title": "Blockchain Integration",
+          "description": "Optional blockchain verification for high-value assets, NFTs, and smart contracts."
+        },
+        "ipfs": {
+          "title": "IPFS Integration",
+          "description": "Decentralized file storage for permanent, censorship-resistant content delivery."
+        },
+        "edge": {
+          "title": "Edge Computing",
+          "description": "Global CDN and edge computing for lightning-fast content delivery worldwide."
+        },
+        "ar": {
+          "title": "AR & VR Preview",
+          "description": "Preview compatible digital assets in augmented and virtual reality before purchase."
+        },
+        "cloud": {
+          "title": "Cloud Infrastructure",
+          "description": "Scalable, redundant cloud architecture ensuring 99.99% uptime and reliability."
+        }
+      }
+    },
+    "crossPlatform": {
+      "title": "Cross-Platform Experience",
+      "subtitle": "Access Elixio anywhere, on any device, with native applications for all major platforms.",
+      "platforms": {
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "desktop": "Desktop",
+        "web": "Web"
+      },
+      "metrics": {
+        "title": "Performance Metrics",
+        "uptime": "99.99% Uptime",
+        "speed": "2.5s Avg Load Time",
+        "downloads": "100TB+ Monthly Downloads",
+        "users": "24/7 Support"
+      }
+    },
+    "cta": {
+      "title": "Ready to Transform Your Digital Marketplace Experience?",
+      "description": "Join Elixio today and become part of the next generation of digital commerce. Whether you're a creator or buyer, we provide the tools and platform to succeed.",
+      "createAccount": "Create Your Account",
+      "exploreProducts": "Explore Products"
+    },
+    "footer": {
+      "copyright": "© 2024 Elixio. All rights reserved.",
+      "links": {
+        "about": "About",
+        "contact": "Contact",
+        "terms": "Terms",
+        "privacy": "Privacy"
+      }
+    }
+  },
+  "marketplace": {
+    "title": "Discover Digital Products",
+    "subtitle": "Explore thousands of high-quality digital assets from talented creators worldwide",
+    "searchPlaceholder": "Search products...",
+    "loading": "Loading products...",
+    "noProducts": "No Products Found",
+    "noProductsMessage": "Try adjusting your search terms",
+    "beFirstCreator": "Be the first to list a product!",
+    "becomeCreator": "Become a Creator",
+    "myLibrary": "My Library",
+    "creatorDashboard": "Creator Dashboard",
+    "viewDetails": "View Details",
+    "views": "views",
+    "sales": "sales"
+  },
+  "product": {
+    "backToMarketplace": "Back to Marketplace",
+    "loading": "Loading product...",
+    "notFound": "Product Not Found",
+    "price": "Price",
+    "purchaseNow": "Purchase Now",
+    "viewInLibrary": "View in Library",
+    "processing": "Processing...",
+    "purchaseSuccess": "Purchase successful! Check your library.",
+    "description": "Description",
+    "tags": "Tags",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet. Be the first to review this product!",
+    "views": "views",
+    "sales": "sales"
+  },
+  "library": {
+    "title": "My Library",
+    "subtitle": "Access all your purchased digital products",
+    "signInRequired": "Sign In Required",
+    "signInMessage": "Please sign in to view your purchased products",
+    "loading": "Loading library...",
+    "noPurchases": "No Purchases Yet",
+    "noPurchasesMessage": "Start exploring the marketplace to find amazing digital products",
+    "browseMarketplace": "Browse Marketplace",
+    "viewProduct": "View Product",
+    "purchasedOn": "Purchased on",
+    "downloads": "Downloads",
+    "amount": "Amount"
+  },
+  "creator": {
+    "dashboard": {
+      "title": "Creator Dashboard",
+      "yourStore": "Your Store",
+      "createProduct": "Create Product",
+      "loading": "Loading dashboard...",
+      "signInRequired": "Sign In Required",
+      "signInMessage": "Please sign in to access the creator dashboard",
+      "becomeCreator": "Become a Creator",
+      "becomeCreatorMessage": "Start selling your digital products on Elixio",
+      "storeName": "Store Name",
+      "storeNamePlaceholder": "Enter your store name",
+      "creating": "Creating...",
+      "stats": {
+        "totalProducts": "Total Products",
+        "totalSales": "Total Sales",
+        "totalRevenue": "Total Revenue"
+      },
+      "myProducts": "My Products",
+      "noProducts": "No Products Yet",
+      "noProductsMessage": "Create your first product to start selling",
+      "draft": "draft",
+      "published": "published",
+      "archived": "archived"
+    },
+    "createProduct": {
+      "title": "Create New Product",
+      "description": "Add a new digital product to your store",
+      "productTitle": "Product Title",
+      "productTitlePlaceholder": "Enter product title",
+      "productDescription": "Description",
+      "productDescriptionPlaceholder": "Describe your product",
+      "price": "Price (USD)",
+      "pricePlaceholder": "0.00",
+      "category": "Category",
+      "categoryPlaceholder": "Select category",
+      "status": "Status",
+      "creating": "Creating...",
+      "createSuccess": "Product created successfully!",
+      "deleteSuccess": "Product deleted successfully!"
+    }
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "welcome": "Welcome back!",
+    "notAuthenticated": "Not authenticated"
+  }
+}

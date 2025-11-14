@@ -2,6 +2,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { Link } from "wouter";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { 
   Shield, TrendingUp, Brain, Smartphone, 
   ChartLine, Megaphone, Globe, MessageSquare,
@@ -13,6 +15,7 @@ import {
 
 export default function Home() {
   const { isAuthenticated, user } = useAuth();
+  const { t } = useTranslation();
 
   return (
     <div className="min-h-screen bg-gradient-purple text-white">
@@ -26,16 +29,17 @@ export default function Home() {
             </div>
           </div>
           <div className="hidden md:flex space-x-10 items-center">
-            <a href="#features" className="text-white hover:text-purple-300 transition-colors">Features</a>
-            <a href="#creators" className="text-white hover:text-purple-300 transition-colors">For Creators</a>
-            <a href="#buyers" className="text-white hover:text-purple-300 transition-colors">For Buyers</a>
-            <a href="#security" className="text-white hover:text-purple-300 transition-colors">Security</a>
+            <a href="#features" className="text-white hover:text-purple-300 transition-colors">{t('home.features.title')}</a>
+            <a href="#creators" className="text-white hover:text-purple-300 transition-colors">{t('home.forCreators.title')}</a>
+            <a href="#buyers" className="text-white hover:text-purple-300 transition-colors">{t('home.forBuyers.title')}</a>
+            <a href="#security" className="text-white hover:text-purple-300 transition-colors">{t('home.security.title')}</a>
           </div>
-          <div>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             {isAuthenticated ? (
               <Link href="/marketplace">
                 <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800">
-                  Go to Marketplace
+                  {t('common.marketplace')}
                 </Button>
               </Link>
             ) : (
@@ -43,7 +47,7 @@ export default function Home() {
                 onClick={() => window.location.href = getLoginUrl()}
                 className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
               >
-                Get Started
+                {t('home.hero.getStarted')}
               </Button>
             )}
           </div>
@@ -56,11 +60,10 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center">
             <div className="md:w-1/2 mb-10 md:mb-0">
               <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight subtle-glow">
-                The Future of Creator Commerce
+                {t('home.hero.title')}
               </h1>
               <p className="text-xl mb-8 text-purple-100 max-w-lg">
-                Elixio is a sophisticated marketplace where creators securely sell digital assets 
-                with powerful analytics, marketing tools, and cutting-edge technology.
+                {t('home.hero.subtitle')}
               </p>
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
                 {isAuthenticated ? (
@@ -123,7 +126,7 @@ export default function Home() {
         <div className="container">
           <h2 className="text-4xl font-bold text-center mb-16 relative inline-block w-full">
             <span className="relative">
-              Key Features
+              {t('home.features.title')}
               <span className="absolute left-1/2 -translate-x-1/2 -bottom-3 w-16 h-1 bg-gradient-to-r from-purple-500 to-purple-300 rounded"></span>
             </span>
           </h2>
@@ -131,33 +134,33 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="glass-card p-6 rounded-xl flex flex-col items-center text-center">
               <Shield className="w-12 h-12 text-purple-300 mb-4" />
-              <h3 className="text-xl font-semibold mb-4">Advanced Security</h3>
+              <h3 className="text-xl font-semibold mb-4">{t('home.features.advancedSecurity.title')}</h3>
               <p className="text-purple-100">
-                Enterprise-grade encryption and multi-layered authentication to keep your digital assets secure.
+                {t('home.features.advancedSecurity.description')}
               </p>
             </div>
             
             <div className="glass-card p-6 rounded-xl flex flex-col items-center text-center">
               <TrendingUp className="w-12 h-12 text-purple-300 mb-4" />
-              <h3 className="text-xl font-semibold mb-4">Powerful Analytics</h3>
+              <h3 className="text-xl font-semibold mb-4">{t('home.features.powerfulAnalytics.title')}</h3>
               <p className="text-purple-100">
-                Real-time insights and comprehensive reporting to optimize your sales strategy.
+                {t('home.features.powerfulAnalytics.description')}
               </p>
             </div>
             
             <div className="glass-card p-6 rounded-xl flex flex-col items-center text-center">
               <Brain className="w-12 h-12 text-purple-300 mb-4" />
-              <h3 className="text-xl font-semibold mb-4">AI-Powered Marketing</h3>
+              <h3 className="text-xl font-semibold mb-4">{t('home.features.aiMarketing.title')}</h3>
               <p className="text-purple-100">
-                Automated audience targeting and personalized recommendations to boost conversions.
+                {t('home.features.aiMarketing.description')}
               </p>
             </div>
             
             <div className="glass-card p-6 rounded-xl flex flex-col items-center text-center">
               <Smartphone className="w-12 h-12 text-purple-300 mb-4" />
-              <h3 className="text-xl font-semibold mb-4">Cross-Platform Access</h3>
+              <h3 className="text-xl font-semibold mb-4">{t('home.features.crossPlatform.title')}</h3>
               <p className="text-purple-100">
-                Seamless experience across web, iOS, Android, and desktop applications.
+                {t('home.features.crossPlatform.description')}
               </p>
             </div>
           </div>
@@ -168,13 +171,13 @@ export default function Home() {
       <section id="creators" className="py-20 bg-gradient-purple-indigo">
         <div className="container">
           <h2 className="text-4xl font-bold mb-16 relative inline-block">
-            For Creators
+            {t('home.forCreators.title')}
             <span className="absolute left-0 -bottom-3 w-16 h-1 bg-gradient-to-r from-purple-500 to-purple-300 rounded"></span>
           </h2>
           
           <div className="flex flex-col lg:flex-row items-center mb-16">
             <div className="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
-              <h3 className="text-3xl font-semibold mb-6">Empower Your Creative Business</h3>
+              <h3 className="text-3xl font-semibold mb-6">{t('home.forCreators.subtitle')}</h3>
               <p className="text-xl text-purple-100 mb-6">
                 Elixio provides creators with a sophisticated platform to showcase, market, and sell their digital products with minimal effort and maximum return.
               </p>

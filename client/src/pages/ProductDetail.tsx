@@ -6,11 +6,13 @@ import { ArrowLeft, Download, Eye, ShoppingCart, Star } from "lucide-react";
 import { Link, useParams, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
+  const { t } = useTranslation();
   const utils = trpc.useUtils();
   
   const productId = parseInt(id || "0");

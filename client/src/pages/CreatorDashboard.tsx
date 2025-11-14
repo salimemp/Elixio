@@ -12,9 +12,11 @@ import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
+import { useTranslation } from "react-i18next";
 
 export default function CreatorDashboard() {
   const { isAuthenticated, user, loading } = useAuth();
+  const { t } = useTranslation();
   const [, setLocation] = useLocation();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [newProduct, setNewProduct] = useState({
