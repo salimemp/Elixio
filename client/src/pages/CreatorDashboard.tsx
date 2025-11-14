@@ -8,13 +8,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { trpc } from "@/lib/trpc";
 import { Plus, Edit, Trash2, TrendingUp, DollarSign, Package, Eye } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 
 export default function CreatorDashboard() {
   const { isAuthenticated, user, loading } = useAuth();
+  const [, setLocation] = useLocation();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [newProduct, setNewProduct] = useState({
     title: "",
@@ -391,15 +392,14 @@ export default function CreatorDashboard() {
                       </div>
                     </CardContent>
                     <CardFooter className="p-4 pt-0 flex gap-2">
-                      <Link href={`/product/${product.id}`} className="flex-1">
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          className="w-full border-white/20 text-white hover:bg-white/10"
-                        >
-                          View
-                        </Button>
-                      </Link>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => setLocation(`/product/${product.id}`)}
+                        className="flex-1 border-white/20 text-white hover:bg-white/10"
+                      >
+                        View
+                      </Button>
                       <Button 
                         variant="outline" 
                         size="sm"

@@ -4,13 +4,14 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
 import { Search, ShoppingCart, Star, Eye } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { APP_TITLE, getLoginUrl } from "@/const";
 
 export default function Marketplace() {
   const { isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
+  const [, setLocation] = useLocation();
   
   const { data: products, isLoading } = trpc.products.list.useQuery();
   const { data: categories } = trpc.categories.list.useQuery();
@@ -120,8 +121,11 @@ export default function Marketplace() {
           ) : filteredProducts && filteredProducts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredProducts.map((product) => (
-                <Link key={product.id} href={`/product/${product.id}`}>
-                  <Card className="glass-card border-white/10 hover:border-purple-500/50 transition-all cursor-pointer h-full">
+                  <Card 
+                    key={product.id}
+                    className="glass-card border-white/10 hover:border-purple-500/50 transition-all cursor-pointer h-full"
+                    onClick={() => setLocation(`/product/${product.id}`)}
+                  >
                     <CardHeader className="p-0">
                       <div className="aspect-video bg-gradient-to-br from-purple-900/50 to-indigo-900/50 rounded-t-xl flex items-center justify-center">
                         {product.coverImage ? (
@@ -167,7 +171,6 @@ export default function Marketplace() {
                       </Button>
                     </CardFooter>
                   </Card>
-                </Link>
               ))}
             </div>
           ) : (

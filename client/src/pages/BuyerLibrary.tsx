@@ -3,11 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { Download, ShoppingBag, ArrowLeft } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
 
 export default function BuyerLibrary() {
   const { isAuthenticated, loading } = useAuth();
+  const [, setLocation] = useLocation();
   
   const { data: purchases, isLoading } = trpc.purchases.myPurchases.useQuery(
     undefined,
@@ -103,14 +104,13 @@ export default function BuyerLibrary() {
                     </div>
                   </CardContent>
                   <CardFooter className="p-4 pt-0">
-                    <Link href={`/product/${purchase.productId}`} className="w-full">
-                      <Button 
-                        className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
-                      >
-                        <Download className="w-4 h-4 mr-2" />
-                        View Product
-                      </Button>
-                    </Link>
+                    <Button 
+                      className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
+                      onClick={() => setLocation(`/product/${purchase.productId}`)}
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      View Product
+                    </Button>
                   </CardFooter>
                 </Card>
               ))}

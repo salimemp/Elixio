@@ -59,3 +59,8 @@
 - [ ] Check accessibility and keyboard navigation
 - [ ] Optimize loading states and error handling
 - [ ] Create checkpoint for deployment
+
+
+## Bug Fixes
+- [x] Fix nested anchor tag error in Marketplace page
+- [x] Verify no nested anchor tags in other pages (ProductDetail, BuyerLibrary, CreatorDashboard)
