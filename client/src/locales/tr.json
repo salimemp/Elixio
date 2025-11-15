@@ -367,5 +367,11 @@
     "topProducts": "En İyi Ürünler",
     "revenue": "Gelir ($)",
     "sales": "Satışlar"
+  },
+  "pwa": {
+    "installTitle": "Elixio Uygulamasını Yükle",
+    "installDescription": "Çevrimdışı erişim ve daha hızlı performans ile tam uygulama deneyimi edinin.",
+    "install": "Yükle",
+    "notNow": "Şimdi Değil"
   }
 }

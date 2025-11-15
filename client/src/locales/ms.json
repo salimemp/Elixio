@@ -367,5 +367,11 @@
     "topProducts": "Produk Teratas",
     "revenue": "Pendapatan ($)",
     "sales": "Jualan"
+  },
+  "pwa": {
+    "installTitle": "Pasang Aplikasi Elixio",
+    "installDescription": "Dapatkan pengalaman aplikasi penuh dengan akses luar talian dan prestasi lebih pantas.",
+    "install": "Pasang",
+    "notNow": "Tidak Sekarang"
   }
 }

@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import { PWAInstallPrompt } from "./components/PWAInstallPrompt";
 import CookieConsent from "./components/CookieConsent";
 import AIChatbot from "./components/AIChatbot";
 import AccessibilitySettings from "./components/AccessibilitySettings";
@@ -39,11 +40,12 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
-          <Router />
           <CookieConsent />
+          <PWAInstallPrompt />
           <AIChatbot />
           <AccessibilitySettings />
           <TextToSpeech />
+          <Router />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

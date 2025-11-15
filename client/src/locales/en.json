@@ -367,5 +367,11 @@
     "topProducts": "Top Performing Products",
     "revenue": "Revenue ($)",
     "sales": "Sales"
+  },
+  "pwa": {
+    "installTitle": "Install Elixio App",
+    "installDescription": "Get the full app experience with offline access and faster performance.",
+    "install": "Install",
+    "notNow": "Not Now"
   }
 }

@@ -367,5 +367,11 @@
     "topProducts": "トップ製品",
     "revenue": "収益 ($)",
     "sales": "売上"
+  },
+  "pwa": {
+    "installTitle": "Elixioアプリをインストール",
+    "installDescription": "オフラインアクセスと高速パフォーマンスで完全なアプリ体験を取得します。",
+    "install": "インストール",
+    "notNow": "今はしない"
   }
 }

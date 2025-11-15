@@ -367,5 +367,11 @@
     "topProducts": "热门产品",
     "revenue": "收入 ($)",
     "sales": "销售"
+  },
+  "pwa": {
+    "installTitle": "安装 Elixio 应用",
+    "installDescription": "获取完整的应用体验，支持离线访问和更快的性能。",
+    "install": "安装",
+    "notNow": "暂不安装"
   }
 }

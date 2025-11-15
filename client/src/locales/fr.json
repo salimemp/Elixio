@@ -367,5 +367,11 @@
     "topProducts": "Produits les Plus Vendus",
     "revenue": "Revenu ($)",
     "sales": "Ventes"
+  },
+  "pwa": {
+    "installTitle": "Installer l'application Elixio",
+    "installDescription": "Profitez de l'expérience complète de l'application avec accès hors ligne et performances améliorées.",
+    "install": "Installer",
+    "notNow": "Pas maintenant"
   }
 }

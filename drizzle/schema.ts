@@ -56,6 +56,8 @@ export const products = mysqlTable("products", {
   
   // Pricing
   price: int("price").notNull(), // Store in cents to avoid decimal issues
+  minPrice: int("minPrice"), // Minimum price for pay-what-you-want (in cents)
+  suggestedPrice: int("suggestedPrice"), // Suggested price for pay-what-you-want (in cents)
   currency: varchar("currency", { length: 3 }).default("USD").notNull(),
   pricingType: mysqlEnum("pricingType", ["one-time", "subscription", "pay-what-you-want"]).default("one-time").notNull(),
   
@@ -166,3 +168,30 @@ export const reviewsRelations = relations(reviews, ({ one }) => ({
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
 }));
+
+
+/**
+ * Wishlist for users to save products they're interested in
+ */
+export const wishlists = mysqlTable("wishlists", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  productId: int("productId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Wishlist = typeof wishlists.$inferSelect;
+export type InsertWishlist = typeof wishlists.$inferInsert;
+
+/**
+ * Followers system for creators
+ */
+export const followers = mysqlTable("followers", {
+  id: int("id").autoincrement().primaryKey(),
+  followerId: int("followerId").notNull(),
+  followingId: int("followingId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Follower = typeof followers.$inferSelect;
+export type InsertFollower = typeof followers.$inferInsert;

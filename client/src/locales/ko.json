@@ -367,5 +367,11 @@
     "topProducts": "인기 제품",
     "revenue": "수익 ($)",
     "sales": "판매"
+  },
+  "pwa": {
+    "installTitle": "Elixio 앱 설치",
+    "installDescription": "오프라인 액세스 및 더 빠른 성능으로 완전한 앱 경험을 얻으세요.",
+    "install": "설치",
+    "notNow": "나중에"
   }
 }
