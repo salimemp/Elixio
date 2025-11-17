@@ -19,6 +19,10 @@ export const users = mysqlTable("users", {
   storeDescription: text("storeDescription"),
   storeLogo: varchar("storeLogo", { length: 500 }),
   
+  // Multi-factor authentication fields
+  mfaEnabled: boolean("mfaEnabled").default(false).notNull(),
+  mfaSecret: varchar("mfaSecret", { length: 255 }),
+  
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),

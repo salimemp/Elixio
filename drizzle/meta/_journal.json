@@ -22,6 +22,13 @@
       "when": 1763179608386,
       "tag": "0002_lucky_expediter",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1763349860232,
+      "tag": "0003_short_the_hand",
+      "breakpoints": true
     }
   ]
 }

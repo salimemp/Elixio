@@ -7,11 +7,13 @@ import * as db from "./db";
 import { storagePut } from "./storage";
 import { TRPCError } from "@trpc/server";
 import { chatbotRouter } from "./routers/chatbot";
+import { mfaRouter } from "./routers/mfa";
 import { analyticsRouter } from "./routers/analytics";
 
 export const appRouter = router({
   system: systemRouter,
   chatbot: chatbotRouter,
+  mfa: mfaRouter,
   analytics: analyticsRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
