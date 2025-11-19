@@ -202,3 +202,51 @@
 - [ ] Create security settings page for users
 - [ ] Add login history and active sessions view
 - [ ] Implement session revocation functionality
+
+
+## Session Management Dashboard
+- [x] Create sessions table in database
+- [ ] Track active sessions with device info, location, IP
+- [ ] Build session management backend API
+- [ ] Create session dashboard UI page
+- [ ] Add session revocation functionality
+- [ ] Implement "remember this device" feature
+- [ ] Add session activity timeline
+
+## CSRF Protection
+- [x] Install CSRF protection middleware
+- [x] Generate CSRF tokens for forms
+- [x] Add CSRF validation to state-changing operations
+- [x] Implement token rotation
+- [x] Add CSRF error handling
+
+## Voice Recognition & Voice-to-Text
+- [x] Implement Web Speech API integration
+- [x] Create voice recording component
+- [x] Add real-time speech-to-text transcription
+- [x] Support all 15 languages for voice input
+- [x] Add voice input UI controls (mic button, waveform)
+- [x] Implement voice activity detection
+
+## Voice Commands
+- [x] Build voice command parser
+- [x] Implement navigation commands (go to marketplace, open dashboard)
+- [x] Add search commands (search for products)
+- [ ] Implement action commands (add to cart, purchase)
+- [x] Create voice command help/guide
+
+## Voice Translation
+- [ ] Integrate translation API for voice input
+- [ ] Add real-time voice translation
+- [ ] Support translation between all 15 languages
+- [ ] Display original and translated text
+- [ ] Add language auto-detection
+
+## Enhanced Consent Management
+- [x] Create consent preferences database table
+- [ ] Build granular consent management UI
+- [ ] Add consent categories (necessary, analytics, marketing, personalization)
+- [ ] Implement consent banner with detailed options
+- [ ] Add consent preference center page
+- [ ] Track consent history and changes
+- [ ] Add consent export functionality (GDPR compliance)

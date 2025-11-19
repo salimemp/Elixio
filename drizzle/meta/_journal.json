@@ -29,6 +29,13 @@
       "when": 1763349860232,
       "tag": "0003_short_the_hand",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1763431805758,
+      "tag": "0004_modern_bastion",
+      "breakpoints": true
     }
   ]
 }
