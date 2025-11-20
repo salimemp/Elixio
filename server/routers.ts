@@ -6,13 +6,15 @@ import { z } from "zod";
 import * as db from "./db";
 import { storagePut } from "./storage";
 import { TRPCError } from "@trpc/server";
-import { chatbotRouter } from "./routers/chatbot";
+import { chatbotRouter } from './routers/chatbot';
+import { sessionsRouter } from './routers/sessions';
 import { mfaRouter } from "./routers/mfa";
 import { analyticsRouter } from "./routers/analytics";
 
 export const appRouter = router({
   system: systemRouter,
   chatbot: chatbotRouter,
+  sessions: sessionsRouter,
   mfa: mfaRouter,
   analytics: analyticsRouter,
   auth: router({
