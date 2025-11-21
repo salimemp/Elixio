@@ -7,6 +7,7 @@ import * as db from "./db";
 import { storagePut } from "./storage";
 import { TRPCError } from "@trpc/server";
 import { chatbotRouter } from './routers/chatbot';
+import { consentRouter } from './routers/consent';
 import { sessionsRouter } from './routers/sessions';
 import { mfaRouter } from "./routers/mfa";
 import { analyticsRouter } from "./routers/analytics";
@@ -15,6 +16,7 @@ export const appRouter = router({
   system: systemRouter,
   chatbot: chatbotRouter,
   sessions: sessionsRouter,
+  consent: consentRouter,
   mfa: mfaRouter,
   analytics: analyticsRouter,
   auth: router({

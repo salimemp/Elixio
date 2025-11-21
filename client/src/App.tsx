@@ -16,6 +16,7 @@ import CreatorDashboard from "./pages/CreatorDashboard";
 import BuyerLibrary from "./pages/BuyerLibrary";
 import Analytics from "./pages/Analytics";
 import SessionDashboard from "./pages/SessionDashboard";
+import ConsentManagement from "./pages/ConsentManagement";
 
 function Router() {
   return (
@@ -23,8 +24,11 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path="/marketplace" component={Marketplace} />
       <Route path="/product/:id" component={ProductDetail} />
-      <Route path="/creator-dashboard" component={CreatorDashboard} />      <Route path={"/analytics"} component={Analytics} />
-      <Route path={"/sessions"} component={SessionDashboard} />      <Route path="/buyer-library" component={BuyerLibrary} />
+      <Route path="/creator-dashboard" component={CreatorDashboard} />
+      <Route path="/analytics" component={Analytics} />
+      <Route path="/sessions" component={SessionDashboard} />
+      <Route path="/consent" component={ConsentManagement} />
+      <Route path="/buyer-library" component={BuyerLibrary} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>
