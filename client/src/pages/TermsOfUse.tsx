@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { FileText, Clock, CheckCircle } from 'lucide-react';
+import { FileText, Clock, CheckCircle, Calendar } from 'lucide-react';
 
 const TERMS_CONTENT = `# Terms of Use
 
@@ -48,144 +48,135 @@ Elixio is a digital marketplace platform that connects creators with buyers for 
 ### 4.1 Product Listings
 - You must own or have the right to sell all products you list
 - Product descriptions must be accurate and not misleading
-- You must deliver products as described
-- You are responsible for customer support for your products
+- You must not list products that violate intellectual property rights
+- You must not list products that contain malware, viruses, or harmful code
 
-### 4.2 Prohibited Content
-Creators may not list products that:
-- Infringe on intellectual property rights
-- Contain malware, viruses, or harmful code
-- Promote illegal activities
-- Contain hate speech, harassment, or discriminatory content
-- Violate privacy or data protection laws
+### 4.2 Pricing and Payments
+- Creators set their own product prices
+- Elixio collects a service fee (percentage of each sale)
+- Payments are processed through secure payment processors
+- Creators receive payouts according to our payment schedule
 
-### 4.3 Pricing and Payments
-- You set your own prices for products
-- Elixio charges a platform fee on each transaction
-- Payments are processed securely through our payment partners
-- Payouts are made according to the payout schedule
+### 4.3 Content Restrictions
+- No illegal or harmful content
+- No adult or explicit content (unless clearly labeled)
+- No hate speech or discriminatory content
+- No spam or misleading marketing
 
-## 5. Buyer Obligations
+## 5. Buyer Rights and Responsibilities
 
 ### 5.1 Purchases
-- All purchases are final unless otherwise stated
-- You receive a license to use the product according to the creator's terms
-- You may not redistribute, resell, or share purchased products
+- By purchasing a product, you agree to the terms of use provided by the creator
+- Digital products are non-refundable except in cases of technical issues
+- You have the right to download your purchased products
 
-### 5.2 Refunds
-- Refund policies are set by individual creators
-- Disputes should be resolved directly with the creator
-- Elixio may mediate disputes at its discretion
+### 5.2 Usage Rights
+- You may use purchased products for personal or commercial use (as specified by creator)
+- You may not redistribute or resell purchased products without permission
+- You may not share your account or login credentials
 
-## 6. Intellectual Property
+### 5.3 Intellectual Property
+- Purchased products remain the intellectual property of the creator
+- You receive a license to use the product according to creator's terms
+
+## 6. Intellectual Property Rights
 
 ### 6.1 Platform Content
-- Elixio owns all rights to the platform, including design, code, and branding
-- You may not copy, modify, or distribute platform content without permission
+- All content on Elixio (design, layout, functionality) is owned by Elixio
+- You may not reproduce, modify, or distribute platform content
 
 ### 6.2 User Content
-- You retain ownership of content you upload
-- You grant Elixio a license to display and distribute your content on the platform
-- You represent that you have all necessary rights to your content
+- You retain ownership of all content you upload
+- By uploading content, you grant Elixio a license to host and display it
+- You are responsible for ensuring you have the right to upload your content
 
-## 7. Payment Terms
+## 7. Limitation of Liability
 
-### 7.1 Platform Fees
-- Elixio charges a percentage fee on each transaction
-- Fees are clearly disclosed before completing a transaction
-- Fees are non-refundable
+- Elixio is provided "as is" without warranties
+- Elixio is not liable for indirect, incidental, or consequential damages
+- Elixio's total liability is limited to the amount you paid for the product
 
-### 7.2 Payment Processing
-- Payments are processed through secure third-party payment processors
-- You agree to the terms of our payment processors
-- Payment information is encrypted and stored securely
+## 8. Indemnification
 
-## 8. Privacy and Data Protection
+You agree to indemnify and hold harmless Elixio from any claims arising from:
+- Your use of the Service
+- Your violation of these Terms
+- Your violation of any laws or regulations
+- Your infringement of third-party rights
 
-- Your use of the Service is subject to our Privacy Policy
-- We comply with GDPR, PIPEDA, and HIPAA regulations
-- You have the right to access, modify, and delete your personal data
+## 9. Dispute Resolution
 
-## 9. Security
+### 9.1 Informal Resolution
+- Disputes will first be addressed through informal negotiation
+- Contact our support team at support@elixio.com
 
-### 9.1 Platform Security
-- We implement industry-standard security measures
-- We use AES-256-GCM encryption for sensitive data
-- We employ rate limiting and fraud detection
+### 9.2 Arbitration
+- If informal resolution fails, disputes will be resolved through binding arbitration
+- Arbitration will be conducted in English
+- Each party bears its own costs
 
-### 9.2 User Responsibilities
-- You must keep your account credentials secure
-- You must report security vulnerabilities responsibly
-- You must not attempt to breach platform security
+### 9.3 Governing Law
+- These Terms are governed by applicable international law
+- Disputes are subject to the jurisdiction of international arbitration
 
-## 10. Prohibited Activities
+## 10. Termination
 
-You may not:
-- Use the Service for illegal purposes
-- Interfere with platform operations
-- Attempt to gain unauthorized access
-- Scrape or harvest data from the platform
-- Impersonate other users or entities
-- Engage in fraudulent activities
+Elixio may terminate or suspend your account if:
+- You violate these Terms
+- You engage in fraudulent or illegal activity
+- You infringe on intellectual property rights
+- You violate applicable laws
 
-## 11. Disclaimer of Warranties
+## 11. Modifications to Terms
 
-THE SERVICE IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR SECURE.
+- Elixio may modify these Terms at any time
+- Material changes will be communicated to users
+- Continued use of the Service constitutes acceptance of modified Terms
 
-## 12. Limitation of Liability
+## 12. Contact Information
 
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, ELIXIO SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING OUT OF YOUR USE OF THE SERVICE.
+For questions about these Terms, contact:
 
-## 13. Indemnification
+**Email:** support@elixio.com  
+**Address:** [Company Address]  
+**Support:** https://support.elixio.com
 
-You agree to indemnify and hold Elixio harmless from any claims, damages, or expenses arising from your use of the Service or violation of these Terms.
+## 13. Severability
 
-## 14. Dispute Resolution
+If any provision of these Terms is found to be unenforceable, the remaining provisions will continue in effect.
 
-### 14.1 Governing Law
-These Terms are governed by the laws of [Jurisdiction]
-
-### 14.2 Arbitration
-Disputes shall be resolved through binding arbitration
-
-### 14.3 Class Action Waiver
-You waive the right to participate in class action lawsuits
-
-## 15. Changes to Terms
-
-- We may update these Terms at any time
-- Material changes will be communicated via email or platform notification
-- Continued use of the Service constitutes acceptance of updated Terms
-
-## 16. Contact Information
-
-For questions about these Terms, please contact:
-- Email: legal@elixio.com
-- Address: [Company Address]
-
-## 17. Severability
-
-If any provision of these Terms is found to be unenforceable, the remaining provisions shall remain in full effect.
-
-## 18. Entire Agreement
+## 14. Entire Agreement
 
 These Terms constitute the entire agreement between you and Elixio regarding the Service.
 
 ---
 
-**Last Updated:** November 14, 2024  
+**Last Updated:** November 21, 2024 at 10:05 PM GMT+3  
 **Version History:**
 - v1.0.0 (November 14, 2024) - Initial release
 `;
 
+const LAST_UPDATED = new Date('2024-11-21T22:05:00+03:00');
+
 export default function TermsOfUse() {
   const { t } = useTranslation();
-  const [accepted, setAccepted] = useState(false);
+  const [acknowledged, setAcknowledged] = useState(false);
 
   const handleAccept = () => {
-    setAccepted(true);
-    // TODO: Track acceptance in database
-    console.log('Terms accepted');
+    setAcknowledged(true);
+    console.log('Terms of Use accepted');
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZoneName: 'short'
+    });
   };
 
   return (
@@ -202,6 +193,21 @@ export default function TermsOfUse() {
           </p>
         </div>
 
+        {/* Last Updated Info */}
+        <Card className="bg-white/10 backdrop-blur-lg border-white/20 mb-6">
+          <CardContent className="pt-6">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-purple-100">
+                <Calendar className="w-5 h-5" />
+                <span>Last Updated: {formatDate(LAST_UPDATED)}</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm bg-purple-500 px-3 py-1 rounded-full">
+                <span className="text-purple-100">Version 1.0.0</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Version Info */}
         <Card className="bg-white/10 backdrop-blur-lg border-white/20 mb-6">
           <CardContent className="pt-6">
@@ -209,11 +215,6 @@ export default function TermsOfUse() {
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5" />
                 <span>Effective Date: November 14, 2024</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm bg-purple-500 px-3 py-1 rounded-full">
-                  Version 1.0.0
-                </span>
               </div>
             </div>
           </CardContent>
@@ -268,18 +269,18 @@ export default function TermsOfUse() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                {accepted ? (
+                {acknowledged ? (
                   <>
                     <CheckCircle className="w-6 h-6 text-green-400" />
-                    <span className="text-white">You have accepted these terms</span>
+                    <span className="text-white">You have accepted the Terms of Use</span>
                   </>
                 ) : (
                   <span className="text-purple-200">
-                    By using Elixio, you agree to these terms
+                    Please review and accept our terms
                   </span>
                 )}
               </div>
-              {!accepted && (
+              {!acknowledged && (
                 <Button onClick={handleAccept} size="lg">
                   I Accept
                 </Button>

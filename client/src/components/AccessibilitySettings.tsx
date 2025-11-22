@@ -80,16 +80,13 @@ export default function AccessibilitySettings() {
 
     // Screen reader mode
     if (prefs.screenReaderMode) {
-      root.setAttribute('data-screen-reader', 'true');
+      root.setAttribute('aria-live', 'polite');
     } else {
-      root.removeAttribute('data-screen-reader');
+      root.removeAttribute('aria-live');
     }
   };
 
-  const updatePreference = <K extends keyof AccessibilityPreferences>(
-    key: K,
-    value: AccessibilityPreferences[K]
-  ) => {
+  const updatePreference = (key: keyof AccessibilityPreferences, value: any) => {
     const updated = { ...preferences, [key]: value };
     setPreferences(updated);
     localStorage.setItem('accessibilityPreferences', JSON.stringify(updated));
@@ -98,11 +95,12 @@ export default function AccessibilitySettings() {
 
   return (
     <>
-      {/* Floating Settings Button */}
+      {/* Floating Settings Button - Positioned on LEFT side */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-2xl flex items-center justify-center transition-transform hover:scale-110"
+        className="fixed bottom-24 left-6 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-2xl flex items-center justify-center transition-transform hover:scale-110"
         aria-label={t('accessibility.openSettings')}
+        title="Accessibility Settings"
       >
         <Settings className="w-6 h-6 text-white" />
       </button>
@@ -207,7 +205,10 @@ export default function AccessibilitySettings() {
 
                 <div className="flex items-center justify-between">
                   <Label htmlFor="screen-reader" className="text-purple-200 cursor-pointer">
-                    {t('accessibility.screenReader')}
+                    <div className="flex items-center gap-2">
+                      <Volume2 className="w-4 h-4" />
+                      {t('accessibility.screenReader')}
+                    </div>
                     <p className="text-xs text-purple-300 mt-1">
                       {t('accessibility.screenReaderDesc')}
                     </p>
@@ -228,14 +229,14 @@ export default function AccessibilitySettings() {
                 </h3>
 
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="tts-enabled" className="text-purple-200 cursor-pointer">
+                  <Label htmlFor="tts" className="text-purple-200 cursor-pointer">
                     {t('accessibility.enableTTS')}
                     <p className="text-xs text-purple-300 mt-1">
                       {t('accessibility.enableTTSDesc')}
                     </p>
                   </Label>
                   <Switch
-                    id="tts-enabled"
+                    id="tts"
                     checked={preferences.textToSpeech}
                     onCheckedChange={(checked) => updatePreference('textToSpeech', checked)}
                   />
@@ -244,23 +245,24 @@ export default function AccessibilitySettings() {
                 {preferences.textToSpeech && (
                   <div className="space-y-2">
                     <Label htmlFor="speech-rate" className="text-purple-200">
-                      {t('accessibility.speechRate')}: {preferences.speechRate.toFixed(1)}x
+                      {t('accessibility.speechRate')}
                     </Label>
                     <Slider
                       id="speech-rate"
                       min={0.5}
-                      max={2.0}
+                      max={2}
                       step={0.1}
                       value={[preferences.speechRate]}
-                      onValueChange={([value]) => updatePreference('speechRate', value)}
+                      onValueChange={(value) => updatePreference('speechRate', value[0])}
                       className="w-full"
                     />
+                    <p className="text-xs text-purple-300">{preferences.speechRate.toFixed(1)}x</p>
                   </div>
                 )}
               </div>
 
-              {/* Reset Button */}
-              <div className="pt-4 border-t border-white/10">
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-4 border-t border-white/10">
                 <Button
                   onClick={() => {
                     setPreferences(defaultPreferences);
@@ -268,9 +270,15 @@ export default function AccessibilitySettings() {
                     applyPreferences(defaultPreferences);
                   }}
                   variant="outline"
-                  className="w-full border-white/20 text-white hover:bg-white/10"
+                  className="flex-1 border-white/20 text-white hover:bg-white/10"
                 >
                   {t('accessibility.reset')}
+                </Button>
+                <Button
+                  onClick={() => setIsOpen(false)}
+                  className="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
+                >
+                  {t('accessibility.close')}
                 </Button>
               </div>
             </CardContent>

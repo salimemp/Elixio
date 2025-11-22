@@ -301,3 +301,15 @@
 - [x] Create acceptance confirmation dialog
 - [x] Add last updated date display
 - [ ] Implement document search/navigation
+
+
+## User Requested Features (Current Sprint)
+- [x] Add floating cookie consent banner to bottom of page
+- [x] Link cookie banner to privacy policy page
+- [x] Add 'Last Updated' timestamp to Terms of Use page
+- [x] Add 'Last Updated' timestamp to Privacy Policy page
+- [ ] Implement terms acceptance requirement on user registration
+- [x] Reposition accessibility floating icon to left side of screen
+- [x] Test cookie banner functionality across all pages
+- [ ] Verify terms acceptance flow during registration
+- [x] Test accessibility icon positioning on different screen sizes

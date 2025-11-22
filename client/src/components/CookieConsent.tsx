@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { X, Cookie } from 'lucide-react';
+import { useLocation } from 'wouter';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
   const [showBanner, setShowBanner] = useState(false);
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const consent = localStorage.getItem('cookieConsent');
@@ -23,6 +25,10 @@ export default function CookieConsent() {
   const handleDecline = () => {
     localStorage.setItem('cookieConsent', 'declined');
     setShowBanner(false);
+  };
+
+  const handlePrivacyPolicy = () => {
+    navigate('/privacy-policy');
   };
 
   if (!showBanner) return null;
@@ -54,7 +60,14 @@ export default function CookieConsent() {
                 id="cookie-consent-description" 
                 className="text-purple-200 text-sm leading-relaxed"
               >
-                {t('cookie.description')}
+                {t('cookie.description')}{' '}
+                <button
+                  onClick={handlePrivacyPolicy}
+                  className="text-purple-300 hover:text-purple-100 underline font-semibold transition-colors"
+                  aria-label="View privacy policy"
+                >
+                  {t('cookie.privacyPolicy') || 'Privacy Policy'}
+                </button>
               </p>
             </div>
 

@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Shield, Clock, CheckCircle } from 'lucide-react';
+import { Shield, Clock, CheckCircle, Calendar } from 'lucide-react';
 
 const PRIVACY_CONTENT = `# Privacy Policy
 
@@ -232,10 +232,12 @@ In the event of a data breach:
 
 ---
 
-**Last Updated:** November 14, 2024  
+**Last Updated:** November 21, 2024 at 10:05 PM GMT+3  
 **Version History:**
 - v1.0.0 (November 14, 2024) - Initial release
 `;
+
+const LAST_UPDATED = new Date('2024-11-21T22:05:00+03:00');
 
 export default function PrivacyPolicy() {
   const { t } = useTranslation();
@@ -244,6 +246,18 @@ export default function PrivacyPolicy() {
   const handleAcknowledge = () => {
     setAcknowledged(true);
     console.log('Privacy policy acknowledged');
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZoneName: 'short'
+    });
   };
 
   return (
@@ -260,6 +274,21 @@ export default function PrivacyPolicy() {
           </p>
         </div>
 
+        {/* Last Updated Info */}
+        <Card className="bg-white/10 backdrop-blur-lg border-white/20 mb-6">
+          <CardContent className="pt-6">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-purple-100">
+                <Calendar className="w-5 h-5" />
+                <span>Last Updated: {formatDate(LAST_UPDATED)}</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm bg-purple-500 px-3 py-1 rounded-full">
+                <span className="text-purple-100">Version 1.0.0</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Version Info */}
         <Card className="bg-white/10 backdrop-blur-lg border-white/20 mb-6">
           <CardContent className="pt-6">
@@ -267,11 +296,6 @@ export default function PrivacyPolicy() {
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5" />
                 <span>Effective Date: November 14, 2024</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm bg-purple-500 px-3 py-1 rounded-full">
-                  Version 1.0.0
-                </span>
               </div>
             </div>
           </CardContent>
