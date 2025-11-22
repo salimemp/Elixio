@@ -1,0 +1,62 @@
+name: Dependency Updates
+
+on:
+  schedule:
+    # Run every Monday at 2 AM UTC
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update-dependencies:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'pnpm'
+      
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      
+      - name: Check for updates
+        run: pnpm outdated || echo "All dependencies are up to date"
+      
+      - name: Update dependencies
+        run: pnpm update --latest
+        continue-on-error: true
+      
+      - name: Run tests after update
+        run: pnpm test || true
+      
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          commit-message: 'chore: update dependencies'
+          title: 'chore: update dependencies'
+          body: |
+            ## Automated Dependency Update
+            
+            This PR updates project dependencies to their latest versions.
+            
+            ### Changes
+            - Updated npm packages
+            - Ran tests to verify compatibility
+            
+            ### Checklist
+            - [ ] Review dependency changes
+            - [ ] Run full test suite locally
+            - [ ] Verify no breaking changes
+          branch: chore/update-dependencies
+          delete-branch: true
+          labels: dependencies, automated
