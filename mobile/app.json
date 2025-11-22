@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Elixio",
+    "slug": "elixio-marketplace",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1e293b"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTabletMode": true,
+      "bundleIdentifier": "io.elixio.marketplace",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Camera access is needed for QR code scanning",
+        "NSPhotoLibraryUsageDescription": "Photo library access is needed to select product images"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1e293b"
+      },
+      "package": "io.elixio.marketplace",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Elixio to access your camera"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Elixio to access your photos",
+          "savePhotosPermission": "Allow Elixio to save photos"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "elixio-marketplace"
+      },
+      "apiUrl": "https://api.elixio.io",
+      "oauthUrl": "https://oauth.elixio.io"
+    },
+    "scheme": "elixio"
+  }
+}
