@@ -21,6 +21,8 @@ import TermsOfUse from "./pages/TermsOfUse";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Register from "./pages/Register";
 import DocumentVersionHistory from "./pages/DocumentVersionHistory";
+import { RoleProvider } from "./contexts/RoleContext";
+import LegalUpdateNotification from "./components/LegalUpdateNotification";
 
 function Router() {
   return (
@@ -50,15 +52,18 @@ function App() {
         defaultTheme="dark"
         // switchable
       >
-        <TooltipProvider>
-          <Toaster />
-          <CookieConsent />
-          <PWAInstallPrompt />
-          <AIChatbot />
-          <AccessibilitySettings />
-          <TextToSpeech />
-          <Router />
-        </TooltipProvider>
+        <RoleProvider>
+          <TooltipProvider>
+            <Toaster />
+            <LegalUpdateNotification />
+            <CookieConsent />
+            <PWAInstallPrompt />
+            <AIChatbot />
+            <AccessibilitySettings />
+            <TextToSpeech />
+            <Router />
+          </TooltipProvider>
+        </RoleProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

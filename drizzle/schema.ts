@@ -22,6 +22,7 @@ export const users = mysqlTable("users", {
   // Multi-factor authentication fields
   mfaEnabled: boolean("mfaEnabled").default(false).notNull(),
   mfaSecret: varchar("mfaSecret", { length: 255 }),
+  mfaBackupCodes: text("mfaBackupCodes"), // JSON array of backup codes
   
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
@@ -270,3 +271,53 @@ export const documentAcceptances = mysqlTable("documentAcceptances", {
 
 export type LegalDocument = typeof legalDocuments.$inferSelect;
 export type DocumentAcceptance = typeof documentAcceptances.$inferSelect;
+
+
+/**
+ * MFA backup codes for account recovery
+ */
+export const mfaBackupCodes = mysqlTable("mfaBackupCodes", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  code: varchar("code", { length: 20 }).notNull(),
+  used: boolean("used").default(false).notNull(),
+  usedAt: timestamp("usedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type MFABackupCode = typeof mfaBackupCodes.$inferSelect;
+export type InsertMFABackupCode = typeof mfaBackupCodes.$inferInsert;
+
+/**
+ * Referral system for creators
+ */
+export const referrals = mysqlTable("referrals", {
+  id: int("id").autoincrement().primaryKey(),
+  referrerId: int("referrerId").notNull(),
+  referredId: int("referredId").notNull(),
+  referralCode: varchar("referralCode", { length: 50 }).notNull().unique(),
+  status: mysqlEnum("status", ["pending", "active", "inactive"]).default("pending").notNull(),
+  commissionRate: int("commissionRate").default(10).notNull(),
+  totalCommissionsEarned: int("totalCommissionsEarned").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  activatedAt: timestamp("activatedAt"),
+});
+
+export type Referral = typeof referrals.$inferSelect;
+export type InsertReferral = typeof referrals.$inferInsert;
+
+/**
+ * Referral commissions tracking
+ */
+export const referralCommissions = mysqlTable("referralCommissions", {
+  id: int("id").autoincrement().primaryKey(),
+  referralId: int("referralId").notNull(),
+  purchaseId: int("purchaseId").notNull(),
+  amount: int("amount").notNull(),
+  status: mysqlEnum("status", ["pending", "paid", "cancelled"]).default("pending").notNull(),
+  paidAt: timestamp("paidAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ReferralCommission = typeof referralCommissions.$inferSelect;
+export type InsertReferralCommission = typeof referralCommissions.$inferInsert;

@@ -184,9 +184,19 @@ export default function CookieManagementCenter({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-purple-900 via-indigo-900 to-purple-800 border-white/20">
         <DialogHeader>
-          <div className="flex items-center gap-2">
-            <Cookie className="w-6 h-6 text-purple-300" />
-            <DialogTitle className="text-white text-2xl">Cookie Management Center</DialogTitle>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Cookie className="w-6 h-6 text-purple-300" />
+              <DialogTitle className="text-white text-2xl">Cookie Management Center</DialogTitle>
+            </div>
+            <Button
+              onClick={handleRejectAll}
+              size="sm"
+              variant="outline"
+              className="border-white/20 text-purple-200 hover:bg-white/10 whitespace-nowrap"
+            >
+              Reject All
+            </Button>
           </div>
           <DialogDescription className="text-purple-200">
             Manage your cookie preferences and control how we use data to enhance your experience
@@ -312,13 +322,6 @@ export default function CookieManagementCenter({
         </Tabs>
 
         <DialogFooter className="flex gap-2 mt-6">
-          <Button
-            variant="outline"
-            onClick={handleRejectAll}
-            className="border-white/20 text-purple-200 hover:bg-white/10"
-          >
-            Reject All
-          </Button>
           <Button
             variant="outline"
             onClick={handleReset}
