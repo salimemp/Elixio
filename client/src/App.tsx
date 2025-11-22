@@ -19,6 +19,8 @@ import SessionDashboard from "./pages/SessionDashboard";
 import ConsentManagement from "./pages/ConsentManagement";
 import TermsOfUse from "./pages/TermsOfUse";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Register from "./pages/Register";
+import DocumentVersionHistory from "./pages/DocumentVersionHistory";
 
 function Router() {
   return (
@@ -32,6 +34,8 @@ function Router() {
       <Route path="/consent" component={ConsentManagement} />
       <Route path="/terms" component={TermsOfUse} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/register" component={Register} />
+      <Route path="/document-history" component={DocumentVersionHistory} />
       <Route path="/buyer-library" component={BuyerLibrary} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />

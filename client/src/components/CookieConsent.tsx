@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { X, Cookie } from 'lucide-react';
+import { X, Cookie, Settings } from 'lucide-react';
 import { useLocation } from 'wouter';
+import CookieManagementCenter from './CookieManagementCenter';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
   const [showBanner, setShowBanner] = useState(false);
+  const [showManagementCenter, setShowManagementCenter] = useState(false);
   const [, navigate] = useLocation();
 
   useEffect(() => {
@@ -73,6 +75,14 @@ export default function CookieConsent() {
 
             <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <Button
+                onClick={() => setShowManagementCenter(true)}
+                variant="outline"
+                className="border-white/20 text-white hover:bg-white/10"
+              >
+                <Settings className="w-4 h-4 mr-2" />
+                {t('cookie.manage') || 'Manage'}
+              </Button>
+              <Button
                 onClick={handleAccept}
                 className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white"
               >
@@ -97,6 +107,11 @@ export default function CookieConsent() {
           </div>
         </div>
       </div>
+      
+      <CookieManagementCenter 
+        open={showManagementCenter} 
+        onOpenChange={setShowManagementCenter}
+      />
     </div>
   );
 }
