@@ -288,3 +288,16 @@
 - [x] Create README.md with project documentation
 - [ ] Add legal document versioning
 - [ ] Create document acceptance tracking
+
+
+## Legal Document Viewer Pages
+- [x] Add legal document versions table to database
+- [x] Add document acceptance tracking table
+- [x] Create Terms of Use viewer page (/terms)
+- [x] Create Privacy Policy viewer page (/privacy-policy)
+- [x] Add markdown rendering for legal documents
+- [x] Implement version history display
+- [ ] Add document acceptance tracking backend
+- [x] Create acceptance confirmation dialog
+- [x] Add last updated date display
+- [ ] Implement document search/navigation

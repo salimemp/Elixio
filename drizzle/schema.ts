@@ -245,3 +245,28 @@ export const followers = mysqlTable("followers", {
 
 export type Follower = typeof followers.$inferSelect;
 export type InsertFollower = typeof followers.$inferInsert;
+
+
+// Legal document versions and acceptance tracking
+export const legalDocuments = mysqlTable("legalDocuments", {
+  id: int("id").autoincrement().primaryKey(),
+  type: mysqlEnum("type", ["terms_of_use", "privacy_policy", "cookie_policy"]).notNull(),
+  version: varchar("version", { length: 20 }).notNull(),
+  content: text("content").notNull(),
+  effectiveDate: timestamp("effectiveDate").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const documentAcceptances = mysqlTable("documentAcceptances", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  documentId: int("documentId").notNull(),
+  documentType: mysqlEnum("documentType", ["terms_of_use", "privacy_policy", "cookie_policy"]).notNull(),
+  version: varchar("version", { length: 20 }).notNull(),
+  ipAddress: varchar("ipAddress", { length: 45 }),
+  userAgent: text("userAgent"),
+  acceptedAt: timestamp("acceptedAt").defaultNow().notNull(),
+});
+
+export type LegalDocument = typeof legalDocuments.$inferSelect;
+export type DocumentAcceptance = typeof documentAcceptances.$inferSelect;

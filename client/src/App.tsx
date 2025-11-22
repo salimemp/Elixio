@@ -17,6 +17,8 @@ import BuyerLibrary from "./pages/BuyerLibrary";
 import Analytics from "./pages/Analytics";
 import SessionDashboard from "./pages/SessionDashboard";
 import ConsentManagement from "./pages/ConsentManagement";
+import TermsOfUse from "./pages/TermsOfUse";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 function Router() {
   return (
@@ -28,6 +30,8 @@ function Router() {
       <Route path="/analytics" component={Analytics} />
       <Route path="/sessions" component={SessionDashboard} />
       <Route path="/consent" component={ConsentManagement} />
+      <Route path="/terms" component={TermsOfUse} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/buyer-library" component={BuyerLibrary} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
