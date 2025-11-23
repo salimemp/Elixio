@@ -33,6 +33,7 @@ export default function AdminDashboard() {
   const [showUserDialog, setShowUserDialog] = useState(false);
   const [showDocumentDialog, setShowDocumentDialog] = useState(false);
   const [selectedDocument, setSelectedDocument] = useState<typeof mockDocuments[0] | null>(null);
+  const [slaMetrics, setSLAMetrics] = useState({ uptime: 99.95, responseTime: 245, errorRate: 0.08, compliance: 99.8 });
 
   const handleDeleteUser = (id: number) => {
     toast.success('User deleted successfully');
@@ -44,6 +45,14 @@ export default function AdminDashboard() {
 
   const handlePublishDocument = (id: number) => {
     toast.success('Document published successfully');
+  };
+
+  const handleAcknowledgeAlert = () => {
+    toast.success('Alert acknowledged');
+  };
+
+  const handleResolveAlert = () => {
+    toast.success('Alert resolved');
   };
 
   const filteredUsers = mockUsers.filter(user =>
@@ -61,7 +70,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
           <Card className="bg-white/10 border-white/20">
             <CardHeader className="pb-2">
               <CardTitle className="text-white text-sm font-medium flex items-center gap-2">
@@ -113,15 +122,43 @@ export default function AdminDashboard() {
               <p className="text-xs text-purple-300 mt-1">Require attention</p>
             </CardContent>
           </Card>
+
+          <Card className="bg-white/10 border-white/20">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-white text-sm font-medium flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-green-300" />
+                SLA Compliance
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-white">99.8%</div>
+              <p className="text-xs text-green-300 mt-1">This month</p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/10 border-white/20">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-white text-sm font-medium flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-yellow-300" />
+                Active Alerts
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-white">2</div>
+              <p className="text-xs text-yellow-300 mt-1">Require action</p>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Tabs */}
         <Tabs defaultValue="users" className="w-full">
-          <TabsList className="grid w-full grid-cols-4 bg-white/10 border-white/20">
+          <TabsList className="grid w-full grid-cols-6 bg-white/10 border-white/20">
             <TabsTrigger value="users" className="text-purple-200">Users</TabsTrigger>
             <TabsTrigger value="referrals" className="text-purple-200">Referrals</TabsTrigger>
             <TabsTrigger value="analytics" className="text-purple-200">Analytics</TabsTrigger>
             <TabsTrigger value="documents" className="text-purple-200">Documents</TabsTrigger>
+            <TabsTrigger value="sla" className="text-purple-200">SLA Monitoring</TabsTrigger>
+            <TabsTrigger value="monitoring" className="text-purple-200">Real-time Metrics</TabsTrigger>
           </TabsList>
 
           {/* Users Tab */}
@@ -264,6 +301,68 @@ export default function AdminDashboard() {
                     <p className="text-purple-300 text-sm font-semibold mb-2">Customer Lifetime Value</p>
                     <p className="text-white text-3xl font-bold">$1,850</p>
                     <p className="text-xs text-purple-300 mt-2">Average per customer</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* SLA Monitoring Tab */}
+          <TabsContent value="sla" className="space-y-4">
+            <Card className="bg-white/10 border-white/20">
+              <CardHeader>
+                <CardTitle className="text-white">SLA Monitoring</CardTitle>
+                <CardDescription className="text-purple-300">Service Level Agreement tracking and compliance</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+                    <p className="text-purple-300 text-sm font-semibold mb-2">Uptime</p>
+                    <p className="text-white text-3xl font-bold">99.95%</p>
+                    <p className="text-xs text-green-300 mt-2">Target: 99.9%</p>
+                  </div>
+                  <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+                    <p className="text-purple-300 text-sm font-semibold mb-2">Response Time (P95)</p>
+                    <p className="text-white text-3xl font-bold">245ms</p>
+                    <p className="text-xs text-green-300 mt-2">Target: 500ms</p>
+                  </div>
+                  <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+                    <p className="text-purple-300 text-sm font-semibold mb-2">Error Rate</p>
+                    <p className="text-white text-3xl font-bold">0.08%</p>
+                    <p className="text-xs text-green-300 mt-2">Target: 0.1%</p>
+                  </div>
+                  <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+                    <p className="text-purple-300 text-sm font-semibold mb-2">Compliance</p>
+                    <p className="text-white text-3xl font-bold">99.8%</p>
+                    <p className="text-xs text-green-300 mt-2">This Month</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Real-time Metrics Tab */}
+          <TabsContent value="monitoring" className="space-y-4">
+            <Card className="bg-white/10 border-white/20">
+              <CardHeader>
+                <CardTitle className="text-white">Real-time Metrics</CardTitle>
+                <CardDescription className="text-purple-300">Live system performance and alerts</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+                    <div>
+                      <p className="text-white font-medium">High Response Time</p>
+                      <p className="text-xs text-purple-300 mt-1">P95 Response Time: 1200ms (threshold: 1000ms)</p>
+                    </div>
+                    <Badge className="bg-yellow-500/30 text-yellow-300 border-yellow-500/50 border">Warning</Badge>
+                  </div>
+                  <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+                    <div>
+                      <p className="text-white font-medium">Database Connection Pool</p>
+                      <p className="text-xs text-purple-300 mt-1">Usage: 85% (threshold: 80%)</p>
+                    </div>
+                    <Badge className="bg-yellow-500/30 text-yellow-300 border-yellow-500/50 border">Warning</Badge>
                   </div>
                 </div>
               </CardContent>
