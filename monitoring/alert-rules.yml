@@ -1,0 +1,164 @@
+groups:
+  - name: elixio_alerts
+    interval: 30s
+    rules:
+      # HTTP Alerts
+      - alert: HighErrorRate
+        expr: rate(http_request_errors_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }} over the last 5 minutes"
+
+      - alert: CriticalErrorRate
+        expr: rate(http_request_errors_total[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }} - immediate action required"
+
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, http_request_duration_seconds) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time detected"
+          description: "P95 response time is {{ $value }}s"
+
+      - alert: CriticalResponseTime
+        expr: histogram_quantile(0.95, http_request_duration_seconds) > 5
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical response time detected"
+          description: "P95 response time is {{ $value }}s - performance degradation"
+
+      # Database Alerts
+      - alert: HighDatabaseQueryTime
+        expr: histogram_quantile(0.95, db_query_duration_seconds) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High database query time"
+          description: "P95 query time is {{ $value }}s"
+
+      - alert: DatabaseConnectionPoolExhausted
+        expr: db_active_connections / db_connection_pool_size > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database connection pool usage high"
+          description: "Connection pool is {{ $value | humanizePercentage }} full"
+
+      - alert: DatabaseConnectionPoolCritical
+        expr: db_active_connections / db_connection_pool_size > 0.95
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database connection pool critical"
+          description: "Connection pool is {{ $value | humanizePercentage }} full - connections may fail"
+
+      - alert: HighDatabaseErrorRate
+        expr: rate(db_queries_total{status="error"}[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High database error rate"
+          description: "Database error rate is {{ $value | humanizePercentage }}"
+
+      # Cache Alerts
+      - alert: LowCacheHitRate
+        expr: (cache_hits_total / (cache_hits_total + cache_misses_total)) < 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low cache hit rate"
+          description: "Cache hit rate is {{ $value | humanizePercentage }}"
+
+      # System Alerts
+      - alert: HighActiveUserCount
+        expr: active_users > 1000
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "High number of active users"
+          description: "Active users: {{ $value }}"
+
+      - alert: UnusuallyHighActiveUsers
+        expr: active_users > 5000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusually high active user count"
+          description: "Active users: {{ $value }} - possible spike or issue"
+
+      # Business Alerts
+      - alert: NoProductsCreated
+        expr: rate(products_created_total[1h]) == 0
+        for: 1h
+        labels:
+          severity: info
+        annotations:
+          summary: "No products created in the last hour"
+          description: "Product creation rate is 0"
+
+      - alert: TransactionFailureRate
+        expr: rate(transactions_total{status="failed"}[5m]) / rate(transactions_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High transaction failure rate"
+          description: "Transaction failure rate is {{ $value | humanizePercentage }}"
+
+      # Request Rate Alerts
+      - alert: RequestRateSpike
+        expr: rate(http_requests_total[1m]) > 1000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusual spike in request rate"
+          description: "Request rate is {{ $value }} req/s"
+
+      - alert: RequestRateDrop
+        expr: rate(http_requests_total[5m]) < 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Request rate dropped significantly"
+          description: "Request rate is {{ $value }} req/s"
+
+      # API Latency Alerts
+      - alert: APILatencyHigh
+        expr: histogram_quantile(0.95, api_latency_seconds) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API latency is high"
+          description: "P95 API latency is {{ $value }}s"
+
+      # Uptime Monitoring
+      - alert: ServiceDown
+        expr: up{job="elixio-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service is down"
+          description: "Elixio app service is not responding"
