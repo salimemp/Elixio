@@ -567,3 +567,16 @@
 - [x] Test invitation acceptance and decline flows
 - [x] Run all E2E tests and verify passing
 - [x] Document E2E test coverage
+
+
+## CI/CD Pipeline & Advanced Testing - Phase 13
+- [x] Create GitHub Actions workflow for E2E tests
+- [x] Configure visual regression testing in Playwright
+- [x] Create visual regression test baselines
+- [x] Add Lighthouse performance testing
+- [x] Create performance test scripts
+- [x] Set up test reporting and artifacts
+- [x] Configure test result uploads
+- [x] Add performance benchmarks
+- [x] Create test failure notifications
+- [x] Document CI/CD setup and testing procedures
