@@ -270,3 +270,114 @@ class AnalyticsEngine {
 export const analyticsEngine = new AnalyticsEngine();
 
 export default analyticsEngine;
+
+/**
+ * Database-backed Analytics Service
+ * For persistent analytics storage and reporting
+ */
+
+import { eq, and, gte, desc } from 'drizzle-orm';
+import { mysqlTable, int, varchar, timestamp, decimal, float } from 'drizzle-orm/mysql-core';
+
+// Product Analytics Table
+export const productAnalytics = mysqlTable('product_analytics', {
+  id: int('id').autoincrement().primaryKey(),
+  productId: int('product_id').notNull(),
+  creatorId: int('creator_id').notNull(),
+  date: timestamp('date').notNull(),
+  views: int('views').default(0),
+  clicks: int('clicks').default(0),
+  purchases: int('purchases').default(0),
+  revenue: decimal('revenue', { precision: 10, scale: 2 }).default('0'),
+  conversionRate: float('conversion_rate').default(0),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+// Creator Earnings Table
+export const creatorEarnings = mysqlTable('creator_earnings', {
+  id: int('id').autoincrement().primaryKey(),
+  creatorId: int('creator_id').notNull(),
+  period: varchar('period', { length: 20 }).notNull(),
+  date: timestamp('date').notNull(),
+  totalSales: int('total_sales').default(0),
+  totalRevenue: decimal('total_revenue', { precision: 10, scale: 2 }).default('0'),
+  totalEarnings: decimal('total_earnings', { precision: 10, scale: 2 }).default('0'),
+  platformFee: decimal('platform_fee', { precision: 10, scale: 2 }).default('0'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+// Buyer Behavior Table
+export const buyerBehavior = mysqlTable('buyer_behavior', {
+  id: int('id').autoincrement().primaryKey(),
+  buyerId: int('buyer_id').notNull(),
+  date: timestamp('date').notNull(),
+  totalPurchases: int('total_purchases').default(0),
+  totalSpent: decimal('total_spent', { precision: 10, scale: 2 }).default('0'),
+  avgOrderValue: decimal('avg_order_value', { precision: 10, scale: 2 }).default('0'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+export class PersistentAnalyticsService {
+  private db: any;
+
+  constructor(database: any) {
+    this.db = database;
+  }
+
+  async trackProductView(productId: number, creatorId: number) {
+    try {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const existing = await this.db
+        .select()
+        .from(productAnalytics)
+        .where(
+          and(
+            eq(productAnalytics.productId, productId),
+            eq(productAnalytics.date, today)
+          )
+        )
+        .limit(1);
+
+      if (existing.length > 0) {
+        await this.db
+          .update(productAnalytics)
+          .set({ views: existing[0].views + 1 })
+          .where(eq(productAnalytics.id, existing[0].id));
+      } else {
+        await this.db.insert(productAnalytics).values({
+          product_id: productId,
+          creator_id: creatorId,
+          date: today,
+          views: 1,
+        });
+      }
+    } catch (error) {
+      console.error('Error tracking product view:', error);
+    }
+  }
+
+  async getTopProducts(limit: number = 10, days: number = 30) {
+    try {
+      const startDate = new Date();
+      startDate.setDate(startDate.getDate() - days);
+
+      const topProducts = await this.db
+        .select()
+        .from(productAnalytics)
+        .where(gte(productAnalytics.date, startDate))
+        .orderBy(desc(productAnalytics.revenue))
+        .limit(limit);
+
+      return topProducts;
+    } catch (error) {
+      console.error('Error getting top products:', error);
+      return [];
+    }
+  }
+}
+
+export function createPersistentAnalyticsService(db: any): PersistentAnalyticsService {
+  return new PersistentAnalyticsService(db);
+}
