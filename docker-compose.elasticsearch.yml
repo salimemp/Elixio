@@ -1,0 +1,148 @@
+version: '3.8'
+
+services:
+  # Elasticsearch Master Node 1
+  es-master-1:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: es-master-1
+    environment:
+      - cluster.name=elixio-cluster
+      - node.name=es-master-1
+      - node.roles=master,data
+      - discovery.seed_hosts=es-master-1,es-master-2,es-master-3
+      - cluster.initial_master_nodes=es-master-1,es-master-2,es-master-3
+      - xpack.security.enabled=true
+      - xpack.security.enrollment.enabled=true
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-changeme}
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=certs/es-master-1/es-master-1.key
+      - xpack.security.http.ssl.certificate=certs/es-master-1/es-master-1.crt
+      - xpack.security.http.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=certs/es-master-1/es-master-1.key
+      - xpack.security.transport.ssl.certificate=certs/es-master-1/es-master-1.crt
+      - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.monitoring.collection.enabled=true
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=85%
+      - cluster.routing.allocation.disk.watermark.high=90%
+      - cluster.routing.allocation.disk.watermark.flood_stage=95%
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - es-master-1-data:/usr/share/elasticsearch/data
+      - ./certs:/usr/share/elasticsearch/config/certs:ro
+    networks:
+      - elixio-network
+    healthcheck:
+      test: curl -s https://localhost:9200 -u elastic:${ELASTIC_PASSWORD:-changeme} --cacert /usr/share/elasticsearch/config/certs/ca/ca.crt | grep -q "version"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Elasticsearch Master Node 2
+  es-master-2:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: es-master-2
+    environment:
+      - cluster.name=elixio-cluster
+      - node.name=es-master-2
+      - node.roles=master,data
+      - discovery.seed_hosts=es-master-1,es-master-2,es-master-3
+      - cluster.initial_master_nodes=es-master-1,es-master-2,es-master-3
+      - xpack.security.enabled=true
+      - xpack.security.enrollment.enabled=true
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-changeme}
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=certs/es-master-2/es-master-2.key
+      - xpack.security.http.ssl.certificate=certs/es-master-2/es-master-2.crt
+      - xpack.security.http.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=certs/es-master-2/es-master-2.key
+      - xpack.security.transport.ssl.certificate=certs/es-master-2/es-master-2.crt
+      - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.monitoring.collection.enabled=true
+    volumes:
+      - es-master-2-data:/usr/share/elasticsearch/data
+      - ./certs:/usr/share/elasticsearch/config/certs:ro
+    networks:
+      - elixio-network
+    depends_on:
+      es-master-1:
+        condition: service_healthy
+    healthcheck:
+      test: curl -s https://localhost:9200 -u elastic:${ELASTIC_PASSWORD:-changeme} --cacert /usr/share/elasticsearch/config/certs/ca/ca.crt | grep -q "version"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Elasticsearch Master Node 3
+  es-master-3:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: es-master-3
+    environment:
+      - cluster.name=elixio-cluster
+      - node.name=es-master-3
+      - node.roles=master,data
+      - discovery.seed_hosts=es-master-1,es-master-2,es-master-3
+      - cluster.initial_master_nodes=es-master-1,es-master-2,es-master-3
+      - xpack.security.enabled=true
+      - xpack.security.enrollment.enabled=true
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:-changeme}
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=certs/es-master-3/es-master-3.key
+      - xpack.security.http.ssl.certificate=certs/es-master-3/es-master-3.crt
+      - xpack.security.http.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=certs/es-master-3/es-master-3.key
+      - xpack.security.transport.ssl.certificate=certs/es-master-3/es-master-3.crt
+      - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.monitoring.collection.enabled=true
+    volumes:
+      - es-master-3-data:/usr/share/elasticsearch/data
+      - ./certs:/usr/share/elasticsearch/config/certs:ro
+    networks:
+      - elixio-network
+    depends_on:
+      es-master-1:
+        condition: service_healthy
+    healthcheck:
+      test: curl -s https://localhost:9200 -u elastic:${ELASTIC_PASSWORD:-changeme} --cacert /usr/share/elasticsearch/config/certs/ca/ca.crt | grep -q "version"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Kibana for monitoring
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.10.0
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=https://es-master-1:9200
+      - ELASTICSEARCH_USERNAME=elastic
+      - ELASTICSEARCH_PASSWORD=${ELASTIC_PASSWORD:-changeme}
+      - ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES=/usr/share/kibana/certs/ca/ca.crt
+      - SERVER_SSL_ENABLED=true
+      - SERVER_SSL_KEY=/usr/share/kibana/certs/kibana/kibana.key
+      - SERVER_SSL_CERTIFICATE=/usr/share/kibana/certs/kibana/kibana.crt
+    ports:
+      - "5601:5601"
+    volumes:
+      - ./certs:/usr/share/kibana/certs:ro
+    networks:
+      - elixio-network
+    depends_on:
+      es-master-1:
+        condition: service_healthy
+
+volumes:
+  es-master-1-data:
+    driver: local
+  es-master-2-data:
+    driver: local
+  es-master-3-data:
+    driver: local
+
+networks:
+  elixio-network:
+    driver: bridge
