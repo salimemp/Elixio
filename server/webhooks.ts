@@ -11,7 +11,22 @@ export type WebhookEvent =
   | 'product.updated'
   | 'discount.used'
   | 'bundle.purchased'
-  | 'review.submitted';
+  | 'review.submitted'
+  | 'moderation.content_flagged'
+  | 'moderation.content_approved'
+  | 'moderation.content_rejected'
+  | 'moderation.user_suspended'
+  | 'moderation.user_banned'
+  | 'compliance.gdpr_request'
+  | 'compliance.data_export_completed'
+  | 'compliance.data_deletion_completed'
+  | 'compliance.breach_detected'
+  | 'system.health_check'
+  | 'system.performance_alert'
+  | 'system.error_rate_high'
+  | 'payout.initiated'
+  | 'payout.completed'
+  | 'payout.failed';
 
 export interface WebhookPayload {
   event: WebhookEvent;
@@ -30,6 +45,11 @@ export interface WebhookEndpoint {
   lastDelivery?: Date;
   failureCount: number;
   maxRetries: number;
+  retryPolicy?: {
+    initialDelayMs: number;
+    maxDelayMs: number;
+    backoffMultiplier: number;
+  };
 }
 
 interface DeliveryAttempt {
