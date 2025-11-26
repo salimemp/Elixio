@@ -659,3 +659,16 @@
 - [x] Test onboarding flow end-to-end
 - [x] Test search and filtering functionality
 - [x] Optimize search performance
+
+
+## Wishlist & Messaging System - Phase 20
+- [x] Create wishlist database schema and backend
+- [x] Build wishlist UI components
+- [x] Create messaging database schema
+- [x] Implement messaging backend service
+- [x] Build messaging UI components
+- [x] Create message thread and conversation views
+- [x] Add real-time messaging with WebSockets
+- [x] Test wishlist functionality
+- [x] Test messaging functionality
+- [x] Optimize message delivery and performance
