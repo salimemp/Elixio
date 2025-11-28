@@ -1,4 +1,3 @@
-import cron from 'node-cron';
 import {
   sendCreatorWeeklyEmail,
   sendAdminModerationReport,
@@ -14,6 +13,7 @@ import {
 import { getDb } from '../db';
 import { users } from '../../drizzle/schema';
 import { eq } from 'drizzle-orm';
+import * as cron from 'node-cron';
 
 /**
  * Scheduler Service
@@ -28,7 +28,7 @@ interface ScheduledJob {
 }
 
 class SchedulerService {
-  private jobs: Map<string, cron.ScheduledTask> = new Map();
+  private jobs: Map<string, any> = new Map();
   private isRunning = false;
 
   /**
@@ -192,7 +192,7 @@ class SchedulerService {
           // Send critical alert for very high risk (>50%)
           if (creator.churnRisk > 0.5) {
             await sendCriticalChurnAlert(
-              creator.creatorId,
+              String(creator.creatorId),
               `Creator ${creator.creatorId}`,
               creator.churnRisk
             );

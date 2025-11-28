@@ -968,3 +968,23 @@
 - [ ] Fix ESLint warnings
 - [ ] Fix test failures
 - [ ] Verify CI/CD pipeline passes
+
+
+## Dashboard Integration & Test Fixes - Phase 36
+- [x] Diagnose failing tests and identify root causes
+- [x] Fix TypeScript errors in scheduler-service.ts
+- [ ] Fix Stripe webhook type errors
+- [ ] Fix test assertion failures
+- [x] Integrate AlertCenter into DashboardLayout header
+- [x] Add alert persistence across page navigation
+- [x] Add batch selection checkboxes to moderation panel
+- [x] Implement bulk approve/reject buttons
+- [x] Add progress indicator for batch operations
+- [x] Build FeedbackTrendsDashboard component
+- [x] Create helpful/not-helpful ratio chart
+- [x] Create relevance score trend chart
+- [x] Add time period selector (7d, 30d, 90d)
+- [ ] Test AlertCenter integration
+- [ ] Test batch selection workflow
+- [ ] Test feedback trends visualization
+- [ ] Verify all tests passing

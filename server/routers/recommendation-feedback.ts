@@ -101,7 +101,7 @@ export const recommendationFeedbackRouter = router({
         return {
           success: true,
           updated: false,
-          feedbackId: result.insertId,
+          feedbackId: (result as any)?.insertId || 0,
         };
       } catch (error) {
         console.error("Failed to submit feedback:", error);

@@ -22,6 +22,7 @@ import {
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
 import { LayoutDashboard, LogOut, PanelLeft, Users, Shield, BarChart3, TrendingUp, Sparkles } from "lucide-react";
+import { AlertCenter } from "./AlertCenter";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -290,6 +291,14 @@ function DashboardLayoutContent({
                   </span>
                 </div>
               </div>
+            </div>
+            {user?.role === 'admin' && <AlertCenter />}
+          </div>
+        )}
+        {!isMobile && user?.role === 'admin' && (
+          <div className="border-b h-12 bg-background/95 px-4 backdrop-blur sticky top-0 z-40 flex items-center justify-end">
+            <div className="w-64">
+              <AlertCenter />
             </div>
           </div>
         )}
