@@ -23,6 +23,10 @@ import Register from "./pages/Register";
 import DocumentVersionHistory from "./pages/DocumentVersionHistory";
 import { RoleProvider } from "./contexts/RoleContext";
 import LegalUpdateNotification from "./components/LegalUpdateNotification";
+import AdminModerationPanel from "./pages/AdminModerationPanel";
+import FeedbackAnalyticsDashboard from "./pages/FeedbackAnalyticsDashboard";
+import CreatorPerformanceInsights from "./pages/CreatorPerformanceInsights";
+import PersonalizedRecommendations from "./pages/PersonalizedRecommendations";
 
 function Router() {
   return (
@@ -39,6 +43,10 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/document-history" component={DocumentVersionHistory} />
       <Route path="/buyer-library" component={BuyerLibrary} />
+      <Route path="/admin/moderation" component={AdminModerationPanel} />
+      <Route path="/admin/analytics" component={FeedbackAnalyticsDashboard} />
+      <Route path="/creator/insights" component={CreatorPerformanceInsights} />
+      <Route path="/recommendations" component={PersonalizedRecommendations} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>
