@@ -877,3 +877,21 @@
 - [x] Write tests for email notifications
 - [x] Write tests for feedback loop
 - [ ] Commit and push to GitHub
+
+
+## Router Integration & UI Implementation - Phase 31
+- [x] Integrate batch-moderation router into main tRPC
+- [x] Integrate email-notifications router into main tRPC
+- [x] Integrate recommendation-feedback router into main tRPC
+- [x] Build BatchModerationUI component with checkbox selection
+- [x] Implement bulk action buttons in BatchModerationUI
+- [x] Add progress indicator for batch operations
+- [x] Create RecommendationFeedbackModal component
+- [x] Implement helpful/not-helpful buttons
+- [x] Add relevance rating slider (1-5)
+- [x] Add optional comment field to feedback modal
+- [x] Integrate feedback UI into PersonalizedRecommendations
+- [ ] Test batch moderation workflow
+- [ ] Test feedback submission workflow
+- [ ] Configure GitHub remote
+- [ ] Push code to GitHub

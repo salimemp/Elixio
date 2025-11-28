@@ -11,9 +11,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Heart, ShoppingCart, TrendingUp, Zap } from "lucide-react";
+import { Loader2, Heart, ShoppingCart, TrendingUp, Zap, MessageSquare } from "lucide-react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
+import RecommendationFeedbackModal from "@/components/RecommendationFeedbackModal";
 
 interface Recommendation {
   id: string;
@@ -25,6 +26,7 @@ interface Recommendation {
   creator: string;
   score: number;
   type: "collaborative" | "content_based" | "hybrid" | "trending";
+  recommendationLogId?: number;
 }
 
 export default function PersonalizedRecommendations() {
@@ -38,6 +40,9 @@ export default function PersonalizedRecommendations() {
   const [sortBy, setSortBy] = useState<"score" | "price" | "rating">("score");
   const [filterType, setFilterType] = useState<string>("all");
   const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
+  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const [selectedRecommendationId, setSelectedRecommendationId] = useState<number | null>(null);
+  const [selectedProductTitle, setSelectedProductTitle] = useState("");
 
   const getRecommendationsQuery = trpc.ml.getRecommendations.useQuery(
     { limit: 20 },
@@ -47,6 +52,12 @@ export default function PersonalizedRecommendations() {
   const addToWishlistMutation = trpc.wishlist?.addToWishlist?.useMutation?.();
   const removeFromWishlistMutation =
     trpc.wishlist?.removeFromWishlist?.useMutation?.();
+
+  const handleFeedback = (recommendationId: number, productTitle: string) => {
+    setSelectedRecommendationId(recommendationId);
+    setSelectedProductTitle(productTitle);
+    setFeedbackModalOpen(true);
+  };
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -68,6 +79,7 @@ export default function PersonalizedRecommendations() {
           creator: "Creator Name",
           score: rec.score,
           type: "hybrid" as const,
+          recommendationLogId: rec.recommendation_log_id,
         })
       );
       setRecommendations(recs);
@@ -232,7 +244,7 @@ export default function PersonalizedRecommendations() {
             {filteredRecommendations.map((rec) => (
               <Card
                 key={rec.id}
-                className="bg-white/10 border-purple-500/30 hover:border-purple-500/60 transition-all duration-300 overflow-hidden group cursor-pointer"
+                className="bg-white/10 border-purple-500/30 hover:border-purple-500/60 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col"
               >
                 {/* Image */}
                 <div className="relative h-40 bg-gradient-to-br from-purple-500/20 to-pink-500/20 overflow-hidden">
@@ -257,7 +269,7 @@ export default function PersonalizedRecommendations() {
                 </div>
 
                 {/* Content */}
-                <div className="p-4">
+                <div className="p-4 flex-1 flex flex-col">
                   <h3 className="font-semibold text-white mb-2 line-clamp-2">
                     {rec.name}
                   </h3>
@@ -293,33 +305,46 @@ export default function PersonalizedRecommendations() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      className="flex-1 bg-purple-600 hover:bg-purple-700 text-white"
-                      onClick={() => handleViewProduct(rec.id)}
-                    >
-                      <ShoppingCart className="w-4 h-4 mr-1" />
-                      View
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className={`border-purple-500/30 ${
-                        wishlistItems.has(rec.id)
-                          ? "bg-red-500/20 border-red-500/30"
-                          : "hover:bg-purple-500/20"
-                      }`}
-                      onClick={() => handleAddToWishlist(rec.id)}
-                    >
-                      <Heart
-                        className={`w-4 h-4 ${
+                  <div className="flex flex-col gap-2 mt-auto">
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        className="flex-1 bg-purple-600 hover:bg-purple-700 text-white"
+                        onClick={() => handleViewProduct(rec.id)}
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-1" />
+                        View
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className={`border-purple-500/30 ${
                           wishlistItems.has(rec.id)
-                            ? "fill-red-400 text-red-400"
-                            : "text-purple-300"
+                            ? "bg-red-500/20 border-red-500/30"
+                            : "hover:bg-purple-500/20"
                         }`}
-                      />
-                    </Button>
+                        onClick={() => handleAddToWishlist(rec.id)}
+                      >
+                        <Heart
+                          className={`w-4 h-4 ${
+                            wishlistItems.has(rec.id)
+                              ? "fill-red-400 text-red-400"
+                              : "text-purple-300"
+                          }`}
+                        />
+                      </Button>
+                    </div>
+                    {rec.recommendationLogId && (
+                      <Button
+                        onClick={() => handleFeedback(rec.recommendationLogId!, rec.name)}
+                        variant="ghost"
+                        size="sm"
+                        className="w-full text-blue-400 hover:text-blue-300 hover:bg-blue-500/20"
+                      >
+                        <MessageSquare className="w-4 h-4 mr-2" />
+                        Give Feedback
+                      </Button>
+                    )}
                   </div>
                 </div>
               </Card>
@@ -388,6 +413,19 @@ export default function PersonalizedRecommendations() {
           </div>
         )}
       </div>
+
+      {/* Feedback Modal */}
+      {selectedRecommendationId && (
+        <RecommendationFeedbackModal
+          open={feedbackModalOpen}
+          onOpenChange={setFeedbackModalOpen}
+          recommendationLogId={selectedRecommendationId}
+          productTitle={selectedProductTitle}
+          onFeedbackSubmitted={() => {
+            toast.success("Thank you for your feedback!");
+          }}
+        />
+      )}
     </div>
   );
 }

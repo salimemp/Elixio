@@ -13,6 +13,9 @@ import { sessionsRouter } from './routers/sessions';
 import { mfaRouter } from "./routers/mfa";
 import { analyticsRouter } from "./routers/analytics";
 import { dashboardRouter } from "./routers/dashboards";
+import { batchModerationRouter } from "./routers/batch-moderation";
+import { emailNotificationRouter } from "./routers/email-notifications";
+import { recommendationFeedbackRouter } from "./routers/recommendation-feedback";
 
 export const appRouter = router({
   system: systemRouter,
@@ -23,6 +26,9 @@ export const appRouter = router({
   analytics: analyticsRouter,
   dashboards: dashboardRouter,
   ml: mlRouter,
+  batchModeration: batchModerationRouter,
+  emailNotifications: emailNotificationRouter,
+  recommendationFeedback: recommendationFeedbackRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
