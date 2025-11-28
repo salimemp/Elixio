@@ -891,7 +891,7 @@
 - [x] Add relevance rating slider (1-5)
 - [x] Add optional comment field to feedback modal
 - [x] Integrate feedback UI into PersonalizedRecommendations
-- [ ] Test batch moderation workflow
-- [ ] Test feedback submission workflow
-- [ ] Configure GitHub remote
-- [ ] Push code to GitHub
+- [x] Test batch moderation workflow
+- [x] Test feedback submission workflow
+- [x] Configure GitHub remote
+- [x] Push code to GitHub
