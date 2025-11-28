@@ -494,3 +494,109 @@ export const referralCommissions = mysqlTable("referralCommissions", {
 
 export type ReferralCommission = typeof referralCommissions.$inferSelect;
 export type InsertReferralCommission = typeof referralCommissions.$inferInsert;
+
+
+/**
+ * Batch moderation actions for admins
+ */
+export const batchModerationActions = mysqlTable("batchModerationActions", {
+  id: int("id").autoincrement().primaryKey(),
+  adminId: int("adminId").notNull(),
+  
+  // Batch details
+  action: mysqlEnum("action", ["APPROVE", "REJECT"]).notNull(),
+  contentIds: text("contentIds").notNull(), // JSON array of flagged content IDs
+  totalItems: int("totalItems").notNull(),
+  processedItems: int("processedItems").default(0).notNull(),
+  
+  // Status
+  status: mysqlEnum("status", ["PENDING", "PROCESSING", "COMPLETED", "FAILED"]).default("PENDING").notNull(),
+  notes: text("notes"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  completedAt: timestamp("completedAt"),
+});
+
+export type BatchModerationAction = typeof batchModerationActions.$inferSelect;
+export type InsertBatchModerationAction = typeof batchModerationActions.$inferInsert;
+
+/**
+ * Email notifications for creators
+ */
+export const emailNotifications = mysqlTable("emailNotifications", {
+  id: int("id").autoincrement().primaryKey(),
+  creatorId: int("creatorId").notNull(),
+  
+  // Email details
+  type: mysqlEnum("type", ["weekly_summary", "churn_alert", "insight_alert", "performance_update"]).notNull(),
+  subject: varchar("subject", { length: 255 }).notNull(),
+  content: text("content").notNull(),
+  
+  // Status
+  sent: boolean("sent").default(false).notNull(),
+  opened: boolean("opened").default(false).notNull(),
+  clicked: boolean("clicked").default(false).notNull(),
+  
+  // Timestamps
+  scheduledFor: timestamp("scheduledFor"),
+  sentAt: timestamp("sentAt"),
+  openedAt: timestamp("openedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type EmailNotification = typeof emailNotifications.$inferSelect;
+export type InsertEmailNotification = typeof emailNotifications.$inferInsert;
+
+/**
+ * Recommendation feedback from users
+ */
+export const recommendationFeedback = mysqlTable("recommendationFeedback", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  productId: int("productId").notNull(),
+  recommendationLogId: int("recommendationLogId").notNull(),
+  
+  // Feedback
+  helpful: boolean("helpful").notNull(), // true = helpful, false = not helpful
+  relevance: int("relevance"), // 1-5 scale
+  comment: text("comment"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type RecommendationFeedback = typeof recommendationFeedback.$inferSelect;
+export type InsertRecommendationFeedback = typeof recommendationFeedback.$inferInsert;
+
+/**
+ * Relations for new tables
+ */
+export const batchModerationActionsRelations = relations(batchModerationActions, ({ one }) => ({
+  admin: one(users, {
+    fields: [batchModerationActions.adminId],
+    references: [users.id],
+  }),
+}));
+
+export const emailNotificationsRelations = relations(emailNotifications, ({ one }) => ({
+  creator: one(users, {
+    fields: [emailNotifications.creatorId],
+    references: [users.id],
+  }),
+}));
+
+export const recommendationFeedbackRelations = relations(recommendationFeedback, ({ one }) => ({
+  user: one(users, {
+    fields: [recommendationFeedback.userId],
+    references: [users.id],
+  }),
+  product: one(products, {
+    fields: [recommendationFeedback.productId],
+    references: [products.id],
+  }),
+  recommendationLog: one(recommendationLogs, {
+    fields: [recommendationFeedback.recommendationLogId],
+    references: [recommendationLogs.id],
+  }),
+}));
