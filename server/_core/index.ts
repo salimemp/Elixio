@@ -9,6 +9,9 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { setupSecurityHeaders } from "./securityHeaders";
 import { apiLimiter } from "./rateLimiter";
+import { initializeScheduler, stopScheduler } from "../services/scheduler-service";
+import { initializeWebSocketAlerts, stopWebSocketAlerts } from "../services/websocket-alerts";
+import { initializeCache } from "../services/cache-service";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -32,6 +35,18 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  
+  // Initialize services
+  try {
+    console.log('[Startup] Initializing services...');
+    await initializeCache();
+    await initializeScheduler();
+    initializeWebSocketAlerts(server);
+    console.log('[Startup] All services initialized');
+  } catch (error) {
+    console.error('[Startup] Failed to initialize services:', error);
+    process.exit(1);
+  }
   
   // Security headers (helmet, CSP, HSTS)
   setupSecurityHeaders(app);
@@ -68,6 +83,27 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+  });
+  
+  // Graceful shutdown
+  process.on('SIGTERM', async () => {
+    console.log('[Shutdown] SIGTERM received, shutting down gracefully...');
+    await stopScheduler();
+    stopWebSocketAlerts();
+    server.close(() => {
+      console.log('[Shutdown] Server closed');
+      process.exit(0);
+    });
+  });
+  
+  process.on('SIGINT', async () => {
+    console.log('[Shutdown] SIGINT received, shutting down gracefully...');
+    await stopScheduler();
+    stopWebSocketAlerts();
+    server.close(() => {
+      console.log('[Shutdown] Server closed');
+      process.exit(0);
+    });
   });
 }
 

@@ -948,3 +948,23 @@
 - [x] Test WebSocket connections
 - [x] Test Redis caching
 - [ ] Verify CI/CD pipeline passes
+
+
+## Service Integration & WebSocket Client - Phase 35
+- [x] Evaluate Pusher.io vs custom WebSocket solution
+- [x] Document WebSocket architecture decision
+- [x] Wire up scheduler in server startup
+- [x] Wire up WebSocket in server startup
+- [x] Initialize cache service on startup
+- [x] Create useAlerts React hook
+- [x] Create AlertNotification component
+- [x] Create AlertCenter component
+- [ ] Integrate alerts into AdminModerationPanel
+- [ ] Integrate alerts into FeedbackAnalyticsDashboard
+- [x] Update feedback-analytics with cache integration
+- [ ] Update dashboards router with cache integration
+- [x] Review CI/CD pipeline test failures
+- [x] Fix TypeScript compilation errors
+- [ ] Fix ESLint warnings
+- [ ] Fix test failures
+- [ ] Verify CI/CD pipeline passes

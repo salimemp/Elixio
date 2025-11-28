@@ -11,6 +11,7 @@ import {
   getTopCreatorsByRevenueFromDb,
   getChurnRiskCreatorsFromDb,
 } from "../db-analytics";
+import { cacheService } from "../services/cache-service";
 
 /**
  * Feedback Analytics Router
@@ -26,7 +27,13 @@ export const feedbackAnalyticsRouter = router({
     }))
     .query(async ({ input }) => {
       try {
-        const metrics = await getFeedbackMetricsFromDb(input.days);
+        // Try to get from cache first
+        const cacheKey = `feedback-metrics:${input.days}`;
+        const metrics = await cacheService.getOrSet(
+          cacheKey,
+          () => getFeedbackMetricsFromDb(input.days),
+          1800 // 30 minutes TTL
+        );
         return metrics;
       } catch (error) {
         console.error("Error in getFeedbackMetrics:", error);
