@@ -267,7 +267,7 @@ export class StripeConnectManager {
         metadata: {
           payoutId,
           creatorId: payout.creatorId,
-          teamId: payout.teamId,
+          teamId: payout.teamId || '',
         },
       });
 
@@ -384,8 +384,8 @@ export class StripeConnectManager {
         }
         break;
 
-      case 'transfer.failed':
-        {
+      case 'transfer.failed': {
+        try {
           const transfer = event.data.object as Stripe.Transfer;
           const payouts = Array.from(this.payouts.values());
           for (let i = 0; i < payouts.length; i++) {
@@ -395,8 +395,11 @@ export class StripeConnectManager {
               payout.error = 'Transfer failed';
             }
           }
+        } catch (error) {
+          console.error('Error handling transfer.failed webhook:', error);
         }
         break;
+      }
     }
   }
 }
