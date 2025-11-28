@@ -22,6 +22,7 @@ import {
   BarChart3,
   LogOut,
 } from 'lucide-react';
+import BatchModerationUI from '@/components/BatchModerationUI';
 
 interface ReportedContent {
   id: string;
@@ -75,6 +76,7 @@ export default function AdminModerationPanel() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedReport, setSelectedReport] = useState<ReportedContent | null>(null);
   const [selectedUser, setSelectedUser] = useState<UserBehavior | null>(null);
+  const [showBatchUI, setShowBatchUI] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated && user?.role !== 'admin') {
@@ -308,6 +310,10 @@ export default function AdminModerationPanel() {
           <CardContent>
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList className="bg-slate-700">
+                <TabsTrigger value="batch" className="text-slate-300">
+                  <CheckCircle2 className="w-4 h-4 mr-2" />
+                  Batch Actions
+                </TabsTrigger>
                 <TabsTrigger value="reports" className="text-slate-300">
                   <Flag className="w-4 h-4 mr-2" />
                   Reported Content
@@ -321,6 +327,32 @@ export default function AdminModerationPanel() {
                   Audit Logs
                 </TabsTrigger>
               </TabsList>
+
+              {/* Batch Actions Tab */}
+              <TabsContent value="batch" className="mt-6">
+                <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 mb-4">
+                  <p className="text-blue-300 text-sm">
+                    Use batch actions to efficiently manage multiple flagged items. Select items and choose to approve or reject them in bulk.
+                  </p>
+                </div>
+                <BatchModerationUI 
+                  items={reportedContents.map((report, idx) => ({
+                    id: idx,
+                    contentId: report.contentId,
+                    contentType: report.type,
+                    text: report.content,
+                    confidence: report.mlConfidence || 0.5,
+                    hateSpeechScore: report.hateSpeechScore || 0,
+                    toxicityScore: report.toxicityScore || 0,
+                    spamScore: report.spamScore || 0,
+                    adminAction: report.status.toUpperCase(),
+                    flaggedAt: report.reportedAt,
+                  }))}
+                  onRefresh={() => {
+                    toast.success('Batch actions updated');
+                  }}
+                />
+              </TabsContent>
 
               {/* Reported Content Tab */}
               <TabsContent value="reports" className="mt-6">
