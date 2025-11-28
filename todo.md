@@ -835,3 +835,26 @@
 - [ ] Test fraud detection precision and recall
 - [ ] Test content moderation effectiveness
 - [ ] Validate creator performance predictions
+
+
+## ML Dashboards Implementation - Phase 29
+- [x] Create flagged_content table in database for moderation tracking
+- [x] Create recommendations_log table for tracking recommendation impressions
+- [x] Build PersonalizedRecommendations dashboard component
+- [x] Implement recommendation filtering and sorting
+- [x] Add recommendation click tracking
+- [x] Create AdminModerationPanel component
+- [x] Build content review interface with approve/reject actions
+- [x] Implement moderation statistics and trends
+- [ ] Add batch moderation actions
+- [x] Create CreatorPerformanceInsights dashboard
+- [x] Build performance metrics visualization
+- [x] Implement actionable recommendations generation
+- [x] Create performance trend charts
+- [x] Add churn risk alerts
+- [x] Build backend tRPC procedures for recommendations
+- [x] Create moderation management procedures
+- [x] Build creator insights procedures
+- [x] Write unit tests for dashboard components
+- [ ] Write integration tests for moderation workflow
+- [ ] Test recommendation tracking and analytics

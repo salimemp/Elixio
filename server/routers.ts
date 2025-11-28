@@ -1,4 +1,5 @@
 import { COOKIE_NAME } from "@shared/const";
+import { mlRouter } from "./routers/ml";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
@@ -11,6 +12,7 @@ import { consentRouter } from './routers/consent';
 import { sessionsRouter } from './routers/sessions';
 import { mfaRouter } from "./routers/mfa";
 import { analyticsRouter } from "./routers/analytics";
+import { dashboardRouter } from "./routers/dashboards";
 
 export const appRouter = router({
   system: systemRouter,
@@ -19,6 +21,8 @@ export const appRouter = router({
   consent: consentRouter,
   mfa: mfaRouter,
   analytics: analyticsRouter,
+  dashboards: dashboardRouter,
+  ml: mlRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

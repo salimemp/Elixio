@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/_core/hooks/useAuth';
+import { useLocation } from 'wouter';
+import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,6 +37,10 @@ interface ReportedContent {
   reportedAt: Date;
   reviewedAt?: Date;
   reviewedBy?: string;
+  hateSpeechScore?: number;
+  toxicityScore?: number;
+  spamScore?: number;
+  mlConfidence?: number;
 }
 
 interface UserBehavior {
@@ -62,12 +69,20 @@ interface ModerationLog {
 }
 
 export default function AdminModerationPanel() {
+  const { user, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState('reports');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedReport, setSelectedReport] = useState<ReportedContent | null>(null);
   const [selectedUser, setSelectedUser] = useState<UserBehavior | null>(null);
 
-  // Mock data
+  useEffect(() => {
+    if (isAuthenticated && user?.role !== 'admin') {
+      setLocation('/');
+    }
+  }, [isAuthenticated, user, setLocation]);
+
+  // Mock data with ML scores
   const reportedContents: ReportedContent[] = [
     {
       id: 'report_1',
@@ -81,6 +96,10 @@ export default function AdminModerationPanel() {
       severity: 'high',
       status: 'pending',
       reportedAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
+      hateSpeechScore: 0.85,
+      toxicityScore: 0.75,
+      spamScore: 0.2,
+      mlConfidence: 0.92,
     },
     {
       id: 'report_2',
@@ -88,14 +107,18 @@ export default function AdminModerationPanel() {
       contentId: 'reply_456',
       authorId: 'user_111',
       authorName: 'Jane Smith',
-      content: 'Misleading product information...',
+      content: 'BUY NOW! LIMITED OFFER! CLICK HERE FOR FREE MONEY!!!',
       reportedBy: 'user_222',
-      reason: 'Misinformation',
+      reason: 'Spam',
       severity: 'medium',
       status: 'reviewed',
       reportedAt: new Date(Date.now() - 24 * 60 * 60 * 1000),
       reviewedAt: new Date(Date.now() - 20 * 60 * 60 * 1000),
       reviewedBy: 'moderator_1',
+      hateSpeechScore: 0.05,
+      toxicityScore: 0.1,
+      spamScore: 0.95,
+      mlConfidence: 0.98,
     },
   ];
 
@@ -152,14 +175,20 @@ export default function AdminModerationPanel() {
   const getSeverityColor = (severity: string) => {
     switch (severity) {
       case 'high':
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-500/20 text-red-400 border-red-500/30';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
       case 'low':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
     }
+  };
+
+  const getMLScoreColor = (score: number) => {
+    if (score >= 0.8) return 'text-red-400';
+    if (score >= 0.5) return 'text-yellow-400';
+    return 'text-green-400';
   };
 
   const getStatusIcon = (status: string) => {
@@ -180,30 +209,30 @@ export default function AdminModerationPanel() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
       case 'reviewed':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
       case 'approved':
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-500/20 text-green-400 border-green-500/30';
       case 'removed':
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-500/20 text-red-400 border-red-500/30';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
     }
   };
 
   const getUserStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-500/20 text-green-400 border-green-500/30';
       case 'warned':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
       case 'suspended':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-orange-500/20 text-orange-400 border-orange-500/30';
       case 'banned':
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-500/20 text-red-400 border-red-500/30';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
     }
   };
 
@@ -308,30 +337,57 @@ export default function AdminModerationPanel() {
                   {reportedContents.map((report) => (
                     <Card
                       key={report.id}
-                      className="bg-slate-700 border-slate-600 cursor-pointer hover:border-slate-500 transition"
+                      className="bg-white/10 border-purple-500/30 cursor-pointer hover:border-purple-500/60 transition"
                       onClick={() => setSelectedReport(report)}
                     >
                       <CardContent className="pt-6">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
-                              <Badge className={getSeverityColor(report.severity)}>
+                              <Badge className={`border ${getSeverityColor(report.severity)}`}>
                                 {report.severity.toUpperCase()}
                               </Badge>
-                              <Badge className={getStatusColor(report.status)}>
+                              <Badge className={`border ${getStatusColor(report.status)}`}>
                                 {getStatusIcon(report.status)}
                                 <span className="ml-1">{report.status.toUpperCase()}</span>
                               </Badge>
+                              {report.mlConfidence && (
+                                <span className={`text-xs font-semibold ${getMLScoreColor(report.mlConfidence)}`}>
+                                  ML: {(report.mlConfidence * 100).toFixed(0)}%
+                                </span>
+                              )}
                             </div>
                             <p className="text-white font-semibold mb-1">
                               {report.type.charAt(0).toUpperCase() + report.type.slice(1)} by {report.authorName}
                             </p>
-                            <p className="text-slate-300 text-sm mb-2">{report.content}</p>
-                            <p className="text-slate-400 text-xs">
+                            <p className="text-purple-200 text-sm mb-2">{report.content}</p>
+                            {report.hateSpeechScore !== undefined && (
+                              <div className="grid grid-cols-3 gap-2 mb-2 text-xs">
+                                <div className="bg-white/10 rounded p-2">
+                                  <span className="text-purple-300">Hate Speech: </span>
+                                  <span className={getMLScoreColor(report.hateSpeechScore)}>
+                                    {(report.hateSpeechScore * 100).toFixed(0)}%
+                                  </span>
+                                </div>
+                                <div className="bg-white/10 rounded p-2">
+                                  <span className="text-purple-300">Toxicity: </span>
+                                  <span className={getMLScoreColor(report.toxicityScore || 0)}>
+                                    {((report.toxicityScore || 0) * 100).toFixed(0)}%
+                                  </span>
+                                </div>
+                                <div className="bg-white/10 rounded p-2">
+                                  <span className="text-purple-300">Spam: </span>
+                                  <span className={getMLScoreColor(report.spamScore || 0)}>
+                                    {((report.spamScore || 0) * 100).toFixed(0)}%
+                                  </span>
+                                </div>
+                              </div>
+                            )}
+                            <p className="text-purple-300 text-xs">
                               Reason: {report.reason} • Reported by {report.reportedBy}
                             </p>
                           </div>
-                          <Button variant="outline" size="sm" className="ml-4">
+                          <Button variant="outline" size="sm" className="ml-4 border-purple-500/30 text-purple-300 hover:bg-purple-500/20">
                             Review
                           </Button>
                         </div>

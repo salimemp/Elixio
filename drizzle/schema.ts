@@ -247,6 +247,179 @@ export const followers = mysqlTable("followers", {
 export type Follower = typeof followers.$inferSelect;
 export type InsertFollower = typeof followers.$inferInsert;
 
+/**
+ * Flagged content for moderation
+ */
+export const flaggedContent = mysqlTable("flaggedContent", {
+  id: int("id").autoincrement().primaryKey(),
+  contentId: varchar("contentId", { length: 255 }).notNull(),
+  contentType: mysqlEnum("contentType", ["review", "comment", "message", "forum_post"]).notNull(),
+  userId: int("userId").notNull(),
+  text: text("text").notNull(),
+  
+  // Moderation details
+  moderationAction: mysqlEnum("moderationAction", ["APPROVE", "REJECT", "FLAG"]).notNull(),
+  confidence: decimal("confidence", { precision: 3, scale: 2 }).notNull(), // 0.00-1.00
+  
+  // Moderation metadata
+  hateSpeechScore: decimal("hateSpeechScore", { precision: 3, scale: 2 }).default(0),
+  toxicityScore: decimal("toxicityScore", { precision: 3, scale: 2 }).default(0),
+  spamScore: decimal("spamScore", { precision: 3, scale: 2 }).default(0),
+  
+  // Admin review
+  reviewedBy: int("reviewedBy"), // Admin user ID
+  adminAction: mysqlEnum("adminAction", ["APPROVED", "REJECTED", "PENDING"]).default("PENDING").notNull(),
+  adminNotes: text("adminNotes"),
+  
+  flaggedAt: timestamp("flaggedAt").defaultNow().notNull(),
+  reviewedAt: timestamp("reviewedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FlaggedContent = typeof flaggedContent.$inferSelect;
+export type InsertFlaggedContent = typeof flaggedContent.$inferInsert;
+
+/**
+ * Recommendation tracking and impressions
+ */
+export const recommendationLogs = mysqlTable("recommendationLogs", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  productId: int("productId").notNull(),
+  
+  // Recommendation source
+  recommendationType: mysqlEnum("recommendationType", ["collaborative", "content_based", "hybrid", "trending", "personalized"]).notNull(),
+  score: decimal("score", { precision: 5, scale: 4 }).notNull(), // Recommendation score
+  
+  // User interaction
+  viewed: boolean("viewed").default(false).notNull(),
+  clicked: boolean("clicked").default(false).notNull(),
+  purchased: boolean("purchased").default(false).notNull(),
+  
+  // Timestamps
+  impressionAt: timestamp("impressionAt").defaultNow().notNull(),
+  clickedAt: timestamp("clickedAt"),
+  purchasedAt: timestamp("purchasedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type RecommendationLog = typeof recommendationLogs.$inferSelect;
+export type InsertRecommendationLog = typeof recommendationLogs.$inferInsert;
+
+/**
+ * Creator performance metrics and insights
+ */
+export const creatorMetrics = mysqlTable("creatorMetrics", {
+  id: int("id").autoincrement().primaryKey(),
+  creatorId: int("creatorId").notNull(),
+  
+  // Performance metrics
+  totalProducts: int("totalProducts").default(0).notNull(),
+  totalFollowers: int("totalFollowers").default(0).notNull(),
+  avgProductRating: decimal("avgProductRating", { precision: 3, scale: 2 }).default(0),
+  totalRevenue: int("totalRevenue").default(0).notNull(), // in cents
+  totalSales: int("totalSales").default(0).notNull(),
+  
+  // Predictions
+  predictedRevenue: int("predictedRevenue").default(0).notNull(), // in cents
+  predictedEngagement: int("predictedEngagement").default(0).notNull(),
+  growthRate: decimal("growthRate", { precision: 5, scale: 2 }).default(0),
+  churnRisk: decimal("churnRisk", { precision: 3, scale: 2 }).default(0), // 0.00-1.00
+  
+  // Insights
+  topProduct: int("topProduct"), // Product ID of best performer
+  topCategory: int("topCategory"), // Category ID with most sales
+  conversionRate: decimal("conversionRate", { precision: 5, scale: 2 }).default(0), // percentage
+  avgOrderValue: int("avgOrderValue").default(0).notNull(), // in cents
+  
+  // Timestamps
+  calculatedAt: timestamp("calculatedAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CreatorMetrics = typeof creatorMetrics.$inferSelect;
+export type InsertCreatorMetrics = typeof creatorMetrics.$inferInsert;
+
+/**
+ * Actionable insights for creators
+ */
+export const creatorInsights = mysqlTable("creatorInsights", {
+  id: int("id").autoincrement().primaryKey(),
+  creatorId: int("creatorId").notNull(),
+  
+  // Insight type
+  insightType: mysqlEnum("insightType", [
+    "revenue_optimization",
+    "product_recommendation",
+    "pricing_suggestion",
+    "churn_warning",
+    "growth_opportunity",
+    "audience_insight"
+  ]).notNull(),
+  
+  // Content
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description").notNull(),
+  actionItems: text("actionItems"), // JSON array of action items
+  
+  // Impact
+  priority: mysqlEnum("priority", ["low", "medium", "high", "critical"]).default("medium").notNull(),
+  estimatedImpact: text("estimatedImpact"), // e.g., "10-20% revenue increase"
+  
+  // Status
+  acknowledged: boolean("acknowledged").default(false).notNull(),
+  acknowledgedAt: timestamp("acknowledgedAt"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  expiresAt: timestamp("expiresAt"),
+});
+
+export type CreatorInsight = typeof creatorInsights.$inferSelect;
+export type InsertCreatorInsight = typeof creatorInsights.$inferInsert;
+
+// Relations
+export const flaggedContentRelations = relations(flaggedContent, ({ one }) => ({
+  user: one(users, {
+    fields: [flaggedContent.userId],
+    references: [users.id],
+  }),
+  reviewer: one(users, {
+    fields: [flaggedContent.reviewedBy],
+    references: [users.id],
+  }),
+}));
+
+export const recommendationLogsRelations = relations(recommendationLogs, ({ one }) => ({
+  user: one(users, {
+    fields: [recommendationLogs.userId],
+    references: [users.id],
+  }),
+  product: one(products, {
+    fields: [recommendationLogs.productId],
+    references: [products.id],
+  }),
+}));
+
+export const creatorMetricsRelations = relations(creatorMetrics, ({ one }) => ({
+  creator: one(users, {
+    fields: [creatorMetrics.creatorId],
+    references: [users.id],
+  }),
+  topProductRef: one(products, {
+    fields: [creatorMetrics.topProduct],
+    references: [products.id],
+  }),
+}));
+
+export const creatorInsightsRelations = relations(creatorInsights, ({ one }) => ({
+  creator: one(users, {
+    fields: [creatorInsights.creatorId],
+    references: [users.id],
+  }),
+}));
+
 
 // Legal document versions and acceptance tracking
 export const legalDocuments = mysqlTable("legalDocuments", {
